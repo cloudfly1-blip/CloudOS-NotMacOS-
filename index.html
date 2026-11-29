@@ -356,7 +356,7 @@ textarea.tx{width:100%;height:100%;border:0;outline:0;resize:none;padding:14px;b
 body.mac #dock{transition:transform .32s ease,opacity .32s ease}
 body.fs #dock{transform:translate(-50%,160%);opacity:0;pointer-events:none}
 body.fs #dock.reveal{transform:translate(-50%,0);opacity:1;pointer-events:auto;z-index:99984}
-#dockh{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:260px;height:34px;z-index:99990;display:none;cursor:pointer}
+#dockh{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:140px;height:24px;z-index:99990;display:none;cursor:grab;touch-action:none}
 #dockh::after{content:"";position:absolute;left:50%;bottom:8px;width:100px;height:5px;margin-left:-50px;border-radius:3px;background:rgba(255,255,255,.8);box-shadow:0 0 6px rgba(0,0,0,.55)}
 body.fs #dockh{display:block}
 body.fs #dock.reveal + #dockh{display:none}
@@ -698,7 +698,7 @@ function tr(s){return String(s).toLocaleLowerCase("tr");}
 function pad(n){return n<10?"0"+n:""+n;}
 
 /* ---------- durum ---------- */
-var S=Object.assign({theme:"mac",dark:false,wp:0,accent:"#0a84ff",bright:100,vol:70,user:"",proxy:"",lang:"tr",setup:false,wifi:true,bt:true,sfx:true},sget("cloudos2.state",{}));
+var S=Object.assign({theme:"mac",dark:false,wp:0,accent:"#0a84ff",bright:100,vol:70,user:"",proxy:"",lang:"en",setup:false,wifi:true,bt:true,sfx:true},sget("cloudos2.state",{}));
 if(!S.user)S.user="User";
 S.theme="mac";
 function useAcc(a){S.user=a.u;S.accKey=String(a.u).toLowerCase();if(a.pw&&a.pw.h){S.pw=a.pw;S.pwSkip=false;}else{S.pw=null;S.pwSkip=true;}S.gUser=a.g?{sub:a.g,email:a.email,picture:a.picture}:null;}
@@ -822,14 +822,32 @@ var SFX={
  error:[[220,.14,"square",.08,0],[165,.24,"square",.08,120]]
 };
 function sfx(n){if(!S.sfx||S.vol<=0)return;(SFX[n]||[]).forEach(function(x){setTimeout(function(){tone(x[0],x[1],x[2],x[3]);},x[4]);});}
-function goFull(){
+var FSM={userExit:false,tried:false};
+function fsActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function fsLockEsc(){try{if(navigator.keyboard&&navigator.keyboard.lock)navigator.keyboard.lock(["Escape"]).catch(function(){});}catch(e){}}
+function fsEnter(quiet){
   try{
-    if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
     var d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;
-    if(!rq){notify("Tam ekran","Bu tarayıcı tam ekranı desteklemiyor.");return;}
-    Promise.resolve(rq.call(d)).then(function(){if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock("landscape");}).catch(function(){notify("Tam ekran","Tam ekran veya yatay kilit engellendi. Dosyayı doğrudan tarayıcıda açmayı dene.",6000);});
-  }catch(e){notify("Tam ekran","Tam ekran açılamadı.");}
+    if(!rq){if(!quiet)notify("Full screen","This browser does not support full screen.");return;}
+    FSM.userExit=false;
+    Promise.resolve(rq.call(d,{navigationUI:"hide"})).then(function(){fsLockEsc();try{if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock("landscape");}catch(e){}}).catch(function(){if(!quiet)notify("Full screen","Full screen was blocked by the browser.",5000);});
+  }catch(e){if(!quiet)notify("Full screen","Could not enter full screen.");}
 }
+function fsExit(){
+  FSM.userExit=true;
+  try{if(navigator.keyboard&&navigator.keyboard.unlock)navigator.keyboard.unlock();}catch(e){}
+  try{(document.exitFullscreen||document.webkitExitFullscreen).call(document);}catch(e){}
+}
+function goFull(){if(fsActive())fsExit();else fsEnter(false);}
+/* CloudOS opens in full screen on the first tap/key; Esc cannot leave it (Keyboard Lock). Only the island/menu button or F11 exits. */
+(function(){
+  function auto(e){if(FSM.userExit||fsActive()||FSM.tried&&e&&e.type==="keydown"&&e.key==="F11")return;FSM.tried=true;fsEnter(true);}
+  ["pointerdown","keydown"].forEach(function(t){document.addEventListener(t,function(e){if(e.type==="keydown"&&e.key==="F11")return;auto(e);},true);});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="F11"||e.code==="F11"){e.preventDefault();e.stopPropagation();goFull();}
+  },true);
+  document.addEventListener("fullscreenchange",function(){if(fsActive())fsLockEsc();else if(!FSM.userExit){FSM.tried=false;}});
+})();
 
 /* ---------- menüler ---------- */
 var curMenu=null;
@@ -3359,6 +3377,7 @@ var FREEOS=(function(){
     setTimeout(function(){smp("bleep",.25,{max:1.2,fade:1,rate:.4});},1200);
     setTimeout(function(){if(typeof ISL!=="undefined"&&ISL&&ISL.toast)ISL.toast("CloudOS","…it is still here.",3500);},2400);
   }
+  var ERRS=[["CLOUD_KERNEL_PANIC", "kernel.cloud"], ["CLOUDFS_INCONSISTENT", "cloudfs.sys"], ["DESKTOP_ENGINE_STOPPED", "desktop.engine"], ["WINDOW_MANAGER_DEADLOCK", "winmgr.cloud"], ["DOCK_RENDER_FAILURE", "dock.render"], ["DYNAMIC_ISLAND_OVERFLOW", "island.core"], ["MENUBAR_STACK_OVERFLOW", "menubar.cloud"], ["SPOTLIGHT_INDEX_CORRUPT", "spotlight.idx"], ["LAUNCHPAD_GRID_FAULT", "launchpad.grid"], ["WALLPAPER_SHADER_CRASH", "wallpaper.glsl"], ["WEBGL_CONTEXT_LOST", "gpu.webgl"], ["WASM_MODULE_TRAP", "cloud.wasm"], ["MEMORY_MAP_OVERRUN", "memmap.cloud"], ["HEAP_CORRUPTION_DETECTED", "heap.cloud"], ["PAGE_FAULT_IN_NONPAGED_CLOUD", "pager.cloud"], ["IRQL_NOT_LESS_OR_EQUAL_CLOUD", "irq.cloud"], ["TASK_SCHEDULER_STARVATION", "sched.cloud"], ["PROCESS_TABLE_FULL", "proctable.cloud"], ["TERMINAL_PTY_FAILURE", "terminal.pty"], ["SAFARI_SANDBOX_VIOLATION", "safari.sandbox"], ["IFRAME_BRIDGE_TIMEOUT", "bridge.frame"], ["AUDIO_CONTEXT_SUSPENDED", "audio.ctx"], ["SOUND_BUFFER_UNDERRUN", "sound.buffer"], ["MUSIC_ENGINE_HALTED", "music.engine"], ["CLIPBOARD_BRIDGE_ERROR", "clipboard.bridge"], ["NOTIFICATION_QUEUE_LOOP", "notify.queue"], ["THEME_ENGINE_MISMATCH", "theme.engine"], ["ACCENT_COLOR_UNDEFINED", "accent.cloud"], ["LOCKSCREEN_AUTH_FAILURE", "lock.auth"], ["PASSWORD_HASH_MISMATCH", "auth.hash"], ["ACCOUNT_STORE_CORRUPT", "accounts.db"], ["LOCALSTORAGE_QUOTA_EXCEEDED", "storage.local"], ["INDEXEDDB_TRANSACTION_ABORTED", "storage.idb"], ["FILE_TABLE_INVALID", "files.table"], ["TRASH_BIN_OVERFLOW", "trash.cloud"], ["SYSTEM_SETTINGS_PARSE_ERROR", "settings.json"], ["LANGUAGE_PACK_CONFLICT", "i18n.pack"], ["FONT_CACHE_CORRUPTED", "fonts.cache"], ["ICON_ATLAS_MISSING", "icons.atlas"], ["GLASS_BLUR_PIPELINE_FAULT", "glass.pipeline"], ["COMPOSITOR_FRAME_DROP", "compositor.cloud"], ["ANIMATION_CLOCK_DRIFT", "anim.clock"], ["TIMER_INTERRUPT_LOST", "timer.cloud"], ["WATCHDOG_TIMEOUT", "watchdog.cloud"], ["UNEXPECTED_KERNEL_MODE_TRAP", "trap.cloud"], ["SYSTEM_SERVICE_EXCEPTION_CLOUD", "svc.cloud"], ["DRIVER_POWER_STATE_FAILURE_CLOUD", "power.cloud"], ["NETWORK_STACK_PANIC", "net.cloud"], ["PROXY_RELAY_FAILURE", "proxy.relay"], ["WIFI_ADAPTER_VIRTUAL_FAULT", "wifi.virtual"], ["BLUETOOTH_STACK_REJECTED", "bt.virtual"], ["GAME_ENGINE_ASSERTION_FAILED", "game.engine"], ["NEIGHBOR_PHYSICS_DESYNC", "neighbor.phys"], ["EMULATOR_CORE_ABORT", "emu.core"], ["CAMERA_PERMISSION_REVOKED", "camera.bridge"], ["AI_BRIDGE_UNREACHABLE", "ai.bridge"], ["GOOGLE_AUTH_TOKEN_EXPIRED", "gauth.token"], ["BOOT_SECTOR_UNREADABLE", "boot.cloud"], ["RESTART_LOOP_DETECTED", "restart.cloud"], ["SECURE_ENCLAVE_MISMATCH", "enclave.cloud"], ["CLOUDOS_UPDATE_INTERRUPTED", "update.cloud"], ["DOUBLE_FREE_IN_USERLAND", "userland.cloud"]];
   function bsodEnd(restart){
     if(!bs)return;var b=bs;bs=null;b.tm.forEach(clearTimeout);clearInterval(b.iv);
     try{b.src.stop();b.src.disconnect();b.g.disconnect();}catch(e){}
@@ -3370,24 +3389,25 @@ var FREEOS=(function(){
     var nm=st.name||"",tm=[],a=audio(),mg=0,src=null,g=null;
     var qr=h("div",{style:"display:grid;grid-template-columns:repeat(9,9px);gap:0;width:81px;height:81px;background:#fff;padding:4px;box-sizing:content-box"});for(var i=0;i<81;i++)qr.append(h("i",{style:"width:9px;height:9px;background:"+(Math.random()<.5?"#000":"#fff")}));
     var face=h("div",{style:"font-size:min(18vw,120px);line-height:1",text:":("}),msg=h("div",{style:"font-size:min(4vw,22px);margin-top:14px;max-width:760px",text:"Your CloudOS ran into a problem and needs to restart. We're just collecting some error info, and then we'll restart for you."}),pc=h("div",{style:"font-size:min(5vw,26px);margin-top:18px",text:"0% complete"}),code=h("div",{style:"font-size:12px;opacity:.8;margin-top:6px;line-height:1.6",text:"Stop code: FREEOS_IS_HERE\nWhat failed: freeos.sys"}),lines=h("div",{style:"margin-top:16px;font-size:min(3.6vw,18px);line-height:1.7;min-height:7em"}),eyes=h("div",{style:"position:absolute;inset:0;pointer-events:none;overflow:hidden"});
-    code.style.whiteSpace="pre-line";if(plain)code.textContent="Stop code: CLOUDOS_RANDOM_FAULT\nWhat failed: nothing you did";
-    var ov=h("div",{id:"fobsod",style:"position:fixed;inset:0;z-index:99995;background:#0a2a6b;color:#fff;font-family:'Segoe UI',system-ui,sans-serif;padding:8vh 8vw;box-sizing:border-box;overflow:hidden;transition:background .6s"},[eyes,face,msg,pc,h("div",{style:"display:flex;gap:14px;align-items:center;margin-top:18px"},[qr,code]),lines]);
+    code.style.whiteSpace="pre-line";var er=ERRS[Math.floor(Math.random()*ERRS.length)],dur=Math.round(24+Math.random()*126),tB=Date.now();code.textContent="Stop code: "+er[0]+"\nWhat failed: "+er[1]+"\nSupport code: CLD-"+Math.floor(1000+Math.random()*9000)+"-"+Math.floor(100+Math.random()*900);
+    var stg=h("div",{style:"font-size:min(3.4vw,16px);margin-top:8px;opacity:.85",text:"Collecting error data…"}),foot=h("div",{style:"position:absolute;left:8vw;bottom:5vh;font-size:11px;opacity:.55",text:"CloudOS blue screen — this is not a Windows or macOS screen."}),STG=["Collecting error data…","Analyzing memory dump…","Verifying CloudFS integrity…","Writing crash log…","Restoring system state…","Preparing to restart…"];
+    var ov=h("div",{id:"fobsod",style:"position:fixed;inset:0;z-index:99995;background:#0a2a6b;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;padding:8vh 8vw;box-sizing:border-box;overflow:hidden;transition:background .6s"},[eyes,face,msg,pc,stg,h("div",{style:"display:flex;gap:14px;align-items:center;margin-top:18px"},[qr,code]),lines,foot]);
     document.body.append(ov);
     /* diğer tüm sesler susar, yalnızca uğultu */
     var pm=st.mute;st.mute=true;var cut=false;try{if(master&&a){master.disconnect(a.destination);cut=true;}}catch(e){}
     try{if(a&&SB.hum&&S.sfx&&S.vol>0){src=a.createBufferSource();g=a.createGain();src.buffer=SB.hum;src.loop=true;g.gain.value=Math.min(1,.7*(S.vol/100||1));src.connect(g);g.connect(a.destination);src.start();}}catch(e){}
     bs={ov:ov,src:src,g:g,cut:cut,pm:pm,tm:tm,iv:0,plain:plain};
-    var n=0;bs.iv=setInterval(function(){n=Math.min(100,n+Math.round(R(2,8)));if(!st.mute)return;pc.textContent=n+"% complete";},450);
+    var n=0;bs.iv=setInterval(function(){var tg=Math.min(100,Math.floor((Date.now()-tB)/(dur*1000)*100));if(Math.random()<.15)return;n=Math.max(n,Math.min(tg,100));pc.textContent=n+"% complete";stg.textContent=STG[Math.min(5,Math.floor(n/17))];},450);
     /* 5.5 sn: kırmızıya dönüş */
     if(!plain)tm.push(setTimeout(function(){
-      clearInterval(bs.iv);ov.style.background="radial-gradient(ellipse at center,#6b0000,#1a0000 75%)";face.textContent="):";face.style.color="#ff2a2a";face.style.transform="scaleY(-1)";face.style.display="inline-block";
+      clearInterval(bs.iv);stg.style.display="none";ov.style.background="radial-gradient(ellipse at center,#6b0000,#1a0000 75%)";face.textContent="):";face.style.color="#ff2a2a";face.style.transform="scaleY(-1)";face.style.display="inline-block";
       msg.textContent="FREEOS HAS NOT CRASHED YOUR COMPUTER.";msg.style.color="#ff4040";msg.style.fontWeight="700";
       code.textContent="Stop code: I_SEE_YOU\nWhat failed: "+(nm||"you");pc.style.color="#ff4040";var k=100;var pi=setInterval(function(){k+=Math.round(R(11,66));pc.textContent=k+"% complete";},120);tm.push(pi);bs.iv=pi;
       var L=["YOU CRASHED IT BY BEING HERE.","ERROR: SOUL.EXE NOT FOUND.",nm?nm.toUpperCase()+" IS STILL HERE.":"SOMEONE IS STILL HERE.","FREEOS IS NOT A PROGRAM.","IT LIVES IN THE FAN.","DO NOT LOOK AT THE CORNER."],i=0;
-      var li=setInterval(function(){if(i<L.length)lines.append(h("div",{style:"color:#ff5050;text-shadow:0 0 8px #f00",text:L[i++]}));},620);tm.push(li);
+      var L2=["IT KNOWS YOUR NAME.","DO NOT RESTART.","THE FAN IS LISTENING.","ERROR: YOU ARE NOT ALONE.","WHY DID YOU OPEN FREE.TXT?","CHECKING DISK… SOMETHING IS BREATHING.","STOP WATCHING THE PROGRESS BAR.","IT IS BEHIND THE WINDOW.","NOTHING FAILED. EVERYTHING WORKED."];var li=setInterval(function(){if(i<L.length)lines.append(h("div",{style:"color:#ff5050;text-shadow:0 0 8px #f00",text:L[i++]}));else if(Math.random()<.22){lines.append(h("div",{style:"color:#ff5050;text-shadow:0 0 8px #f00",text:L2[Math.floor(Math.random()*L2.length)]}));while(lines.children.length>9)lines.removeChild(lines.firstChild);}},900);tm.push(li);
       for(var e=0;e<9;e++)eyes.append(h("span",{style:"position:absolute;left:"+R(2,92)+"%;top:"+R(4,90)+"%;font-size:"+R(24,64)+"px;opacity:0;animation:fobg 3.2s "+(e*.35)+"s ease-in-out forwards",text:"👁"}));
     },5500));
-    tm.push(setTimeout(function(){bsodEnd(true);},plain?7000:10000));
+    tm.push(setTimeout(function(){bsodEnd(true);},dur*1000));
   }
   var rbDone=0;
   function randomBsod(){   /* FREEOS olmasa da %10 şansla (sayfa başına bir kez) rastgele bir zamanda kısa mavi ekran */
@@ -4106,10 +4126,15 @@ function updateFs(){
 }
 var dockh=$("#dockh");
 function revealDock(on){dock.classList.toggle("reveal",!!on);}
-dockh.addEventListener("click",function(e){e.stopPropagation();revealDock(!dock.classList.contains("reveal"));});
-dockh.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")revealDock(true);});
+/* Dock sadece yukarı kaydırarak (basılı tutup yukarı sürükleyerek) açılır; düz tık/üstüne gelme açmaz */
+(function(){var sy=null,sid=null;
+dockh.addEventListener("pointerdown",function(e){sy=e.clientY;sid=e.pointerId;try{dockh.setPointerCapture(e.pointerId);}catch(_){}e.stopPropagation();});
+dockh.addEventListener("pointermove",function(e){if(sy===null||e.pointerId!==sid)return;if(sy-e.clientY>=26){sy=null;revealDock(true);}});
+function end(e){if(e.pointerId===sid){sy=null;sid=null;}}
+dockh.addEventListener("pointerup",end);dockh.addEventListener("pointercancel",end);
+dockh.addEventListener("click",function(e){e.stopPropagation();});})();
 dock.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"&&document.body.classList.contains("fs"))revealDock(false);});
-document.addEventListener("pointerdown",function(e){if(!dock.contains(e.target)&&e.target!==dockh)revealDock(false);},true);
+document.addEventListener("pointerdown",function(e){if(!dock.contains(e.target)&&e.target!==dockh&&dock.classList.contains("reveal"))revealDock(false);},true);
 dock.addEventListener("click",function(e){if(e.target.closest(".di"))setTimeout(function(){revealDock(false);},260);});
 
 window.addEventListener("blur",function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==="IFRAME")revealDock(false);},0);});
@@ -4539,7 +4564,7 @@ var BOOT_MS=fast?900:(BOOT_LONG?13000:4500);
   if(!BOOT_LONG||fast)$("#boot").classList.add("short");
   var pbi=$("#boot .pb i");pbi.style.animation="none";pbi.style.width="0";
   void pbi.offsetWidth;pbi.style.transition="width "+BOOT_MS+"ms "+(BOOT_LONG?"linear":"cubic-bezier(.45,.05,.2,1)");pbi.style.width="100%";
-  var bt=$("#bt"),msgs=(I18N[S.lang]&&I18N[S.lang].boot)||I18N.en.boot,k=0;
+  var bt=$("#bt"),msgs=I18N.en.boot,k=0;
   function m(){bt.classList.add("sw");setTimeout(function(){bt.textContent=msgs[Math.min(k,msgs.length-1)];k++;bt.classList.remove("sw");},k?300:0);}
   m();var mi=setInterval(m,BOOT_MS/msgs.length);
   setTimeout(function(){clearInterval(mi);$("#boot").classList.add("hide");if(!S.setup)runSetup();else enterDesktop();},BOOT_MS);
