@@ -92,10 +92,10 @@ The CloudOS and CloudFly projects are developed independently under the same cre
 ## Official Websites
 
 **CloudOS Website:**  
-[YOUR CLOUDOS WEBSITE ADDRESS]
+https://github.com/cloudfly1-blip/CloudOS-NotMacOS-/
 
 **CloudFly Website:**  
-[YOUR CLOUDFLY WEBSITE ADDRESS]
+https://cloudfly6-a.serbes1.workers.dev
 
 ## Future Development
 
