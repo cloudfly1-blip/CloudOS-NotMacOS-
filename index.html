@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="pre">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -11,7 +11,7 @@ body.mac{--top:28px;--gap:92px;--r:12px}
 body.wn{--top:0px;--gap:52px;--r:8px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"SF Pro Text","Segoe UI Variable","Segoe UI",system-ui,Roboto,sans-serif;color:var(--fg);user-select:none;-webkit-user-select:none;touch-action:none;font-size:14px}
-body{background-size:cover;background-position:center;transition:background .6s}
+html{background:#1b1f3a;min-height:100vh;min-height:100dvh}body{background-size:cover;background-position:center;min-height:100vh;min-height:100dvh}
 button{font:inherit}
 .maconly,.winonly{display:none!important}
 body.mac .maconly{display:flex!important}
@@ -168,6 +168,7 @@ body.mac #toasts{top:36px}body.wn #toasts{bottom:60px}
 #boot .pb{width:190px;height:4px;border-radius:3px;background:rgba(255,255,255,.2);margin:26px auto 0;overflow:hidden}
 #boot .pb i{display:block;height:100%;width:0;background:#fff;animation:pb 2.2s ease forwards}
 @keyframes pb{to{width:100%}}
+html.pre :is(#menubar,#icons,#wid,#dock,#dockh,#gnav,#snap,#desk,#isl){visibility:hidden!important}
 #boot.hide{opacity:0;pointer-events:none}
 #boot.hide{transition:opacity 1s ease .45s!important}
 body:has(#lock.show:not(.out)) :is(#menubar,#icons,#wid,#dock,#dockh,#gnav,#snap),body:has(#setup.show) :is(#menubar,#icons,#wid,#dock,#dockh,#gnav,#snap){visibility:hidden!important}
@@ -614,7 +615,7 @@ html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none}
 @media(max-width:420px){#isl{max-width:calc(100vw - 16px)}}
 
 /* ---------- sade ve yavaş kapanış ---------- */
-.win.closing{animation:wclose .45s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
+.win.closing{animation:wclose .28s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
 @keyframes wclose{to{transform:scale(.97);opacity:0}}
 .menu{transition:opacity .38s ease}.menu.out{opacity:0;pointer-events:none;animation:none}
 #launch{transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
@@ -697,6 +698,16 @@ function sset(k,v){mem[k]=v;try{window.name="cloudos2:"+JSON.stringify(mem);}cat
 function tr(s){return String(s).toLocaleLowerCase("tr");}
 function pad(n){return n<10?"0"+n:""+n;}
 
+/* ---------- COED tur kum havuzu: COED'in kendi CloudOS hesabı ---------- */
+var TOURMODE=false;
+function tourRestore(){try{var bk=JSON.parse(localStorage.getItem("tourbak")||"null");if(bk){Object.keys(localStorage).filter(function(k){return /^cloudos/.test(k);}).forEach(function(k){localStorage.removeItem(k);});Object.keys(bk).forEach(function(k){localStorage.setItem(k,bk[k]);});}localStorage.removeItem("tourbak");localStorage.removeItem("cloudos.tourmode");sessionStorage.removeItem("cloudos.tourlive");window.name="";}catch(e){}}
+try{if(localStorage.getItem("cloudos.tourmode")){if(sessionStorage.getItem("cloudos.tourlive"))TOURMODE=true;else{tourRestore();}}}catch(e){}
+function tourEnter(wpi){try{var bk={};Object.keys(localStorage).filter(function(k){return /^cloudos/.test(k)&&k!=="cloudos.tourmode";}).forEach(function(k){bk[k]=localStorage.getItem(k);});
+  localStorage.setItem("tourbak",JSON.stringify(bk));
+  Object.keys(bk).forEach(function(k){localStorage.removeItem(k);});
+  localStorage.setItem("cloudos2.state",JSON.stringify({setup:true,pwSkip:true,v27:1,lang:S.lang,user:"COED",wp:wpi,dark:false,accent:"#0a84ff",vol:S.vol,sfx:S.sfx}));
+  localStorage.setItem("cloudos.tourmode","1");sessionStorage.setItem("cloudos.tourlive","1");sessionStorage.setItem("cloudos.fast","1");window.name="";return true;}catch(e){try{tourRestore();}catch(x){}return false;}}
+function tourExit(){tourRestore();try{sessionStorage.setItem("cloudos.fast","1");}catch(e){}location.reload();}
 /* ---------- durum ---------- */
 var S=Object.assign({theme:"mac",dark:false,wp:0,accent:"#0a84ff",bright:100,vol:70,user:"",proxy:"",lang:"en",setup:false,wifi:true,bt:true,sfx:true},sget("cloudos2.state",{}));
 if(!S.user)S.user="User";
@@ -781,6 +792,8 @@ var WPS=[
  ["Live Stars","radial-gradient(circle at 20% 30%,#fff 0,transparent 2%),radial-gradient(circle at 70% 60%,#fff 0,transparent 2%),radial-gradient(circle at 45% 80%,#bde 0,transparent 2%),linear-gradient(180deg,#01010a,#0a0a2a)"],
  ["Live Lava","radial-gradient(at 30% 70%,#ff4e9a 0,transparent 45%),radial-gradient(at 70% 30%,#7b2ff7 0,transparent 45%),linear-gradient(160deg,#1a0030,#3a0a40)"]
 ];
+/* mobil Safari/Android: "transparent" gri yıkama yapıyor → renk duraklarını kendi renginin saydamına çevir */
+WPS.forEach(function(w){w[1]=w[1].replace(/(#[0-9a-fA-F]{6}) (\d+%?),\s*transparent/g,function(m,c,p){return c+" "+p+",rgba("+parseInt(c.substr(1,2),16)+","+parseInt(c.substr(3,2),16)+","+parseInt(c.substr(5,2),16)+",0)";});});
 var ACCENTS=["#0a84ff","#0067c0","#bf5af2","#ff375f","#ff9f0a","#30d158","#64d2ff"];
 
 /* ---------- dosya sistemi ---------- */
@@ -929,8 +942,10 @@ function openApp(id,opts){
   return w;
 }
 function closeWin(w){if(typeof FREEOS!=="undefined"&&FREEOS&&FREEOS.hold&&FREEOS.hold(w))return;sfx("close");
-  w.closers.forEach(function(f){try{f();}catch(e){}});w.ivs.forEach(clearInterval);
-  w.el.classList.add("closing");setTimeout(function(){w.el.remove();},480);wins=wins.filter(function(x){return x!==w;});
+  try{w.el.querySelectorAll("audio,video").forEach(function(m){var v=m.volume,n=0,iv=setInterval(function(){n++;try{m.volume=Math.max(0,v*(1-n/6));}catch(e){}if(n>=6){clearInterval(iv);try{m.pause();}catch(e){}}},40);});}catch(e){}
+  try{if(master&&AC){var g=master.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(g.value*.3,t+.12);g.linearRampToValueAtTime(S.vol/100,t+.5);}}catch(e){}
+  setTimeout(function(){w.closers.forEach(function(f){try{f();}catch(e){}});},120);w.ivs.forEach(clearInterval);
+  w.el.classList.add("closing");setTimeout(function(){try{w.el.querySelectorAll("iframe").forEach(function(f){f.src="about:blank";});}catch(e){}w.el.remove();},300);wins=wins.filter(function(x){return x!==w;});
   if(focusId===w.id){focusId=null;var top=topWin();if(top)focusWin(top);}
   refreshDock();updateMenubar();
 }
@@ -1222,10 +1237,399 @@ function drawCC(){
 /* ---------- masaüstü simgeleri ve sağ tık ---------- */
 var lastPT="mouse",suppressUntil=0,pendTap=null;
 function dbl(elm,fn){var t=0;elm.addEventListener("click",function(e){if(lastPT==="touch"){if(Date.now()<suppressUntil)return;clearTimeout(pendTap);pendTap=setTimeout(function(){pendTap=null;fn(e);},280);return;}var n=Date.now();if(n-t<420){t=0;fn(e);}else t=n;});}
+/* ---------- "What is CloudOS?" rehberli tanıtım (COED) v2 ---------- */
+var COEDTOUR=(function(){
+  var T={on:false,tok:0,paused:false,el:null,acc:0,lastTick:0,i:0,jump:null,cur:{x:80,y:80},saved:null,tm:0,speed:1,cc:true,follow:null,moving:false,est:[],lg:"en"};
+  var FAST=function(){return (window.__COEDFAST||1)/T.speed;};
+  function sleep(ms){return new Promise(function(r){var left=ms*FAST();var iv=setInterval(function(){if(!T.on){clearInterval(iv);r();return;}if(T.paused)return;left-=40;if(left<=0){clearInterval(iv);r();}},40);});}
+  function chk(tok){if(!T.on||tok!==T.tok)throw "skip";}
+  async function wait(tok,ms){await sleep(ms);chk(tok);}
+  function TX(a){return T.lg==="tr"?a[1]:a[0];}
+  /* ---- kadın sesi ---- */
+  var voice=null,voiceLg="";
+  function pickVoice(){
+    try{var vs=speechSynthesis.getVoices()||[];if(!vs.length)return null;
+      var tr=T.lg==="tr",L=vs.filter(function(v){return tr?/^tr[-_]/i.test(v.lang):/^en[-_]/i.test(v.lang);});
+      var pri=tr?[/Yelda/i,/Emel/i,/Filiz/i,/Google T[üu]rk/i,/female|kad[ıi]n/i]:[/Microsoft (Aria|Jenny|Michelle|Ava|Emma|Sonia|Libby|Natasha)/i,/Google UK English Female/i,/Samantha/i,/Ava/i,/Allison/i,/Karen/i,/Moira/i,/Tessa/i,/Serena/i,/Victoria/i,/Susan/i,/Zira/i,/Hazel/i,/Google US English/i,/\bfemale\b/i];
+      for(var i=0;i<pri.length;i++){var f=L.filter(function(v){return pri[i].test(v.name);})[0];if(f)return f;}
+      var nm=L.filter(function(v){return !/(Daniel|Alex|Fred|David|Mark|Guy|Ryan|Aaron|Arthur|Gordon|Oliver|Rishi|Male|Ahmet|Tolga)/i.test(v.name);})[0];
+      return nm||L[0]||null;
+    }catch(e){return null;}
+  }
+  function speakOne(txt,tok){
+    return new Promise(function(res){
+      var words=txt.split(/\s+/).length,est=Math.max(1200,words*410),ts0=performance.now();
+      var done=false,iv;function fin0(){if(done)return;done=true;clearInterval(iv);res();}var fin=fin0;
+      var left=est*FAST();iv=setInterval(function(){if(!T.on||tok!==T.tok){fin();return;}if(T.paused)return;left-=60;if(left<=0&&!T.speaking)fin();},60);
+      try{
+        if(window.speechSynthesis&&!window.__COEDNOVOICE&&S.sfx!==false){
+          if(!voice||voiceLg!==T.lg){voice=pickVoice();voiceLg=T.lg;}
+          var u=new SpeechSynthesisUtterance(txt);u.lang=T.lg==="tr"?"tr-TR":"en-US";if(voice)u.voice=voice;u.rate=Math.min(1.3,0.98*T.speed);u.pitch=1.08;u.volume=Math.max(.25,(S.vol||80)/100);
+          T.speaking=true;if(!T.warned){T.warned=true;setTimeout(function(){if(!T.heard&&T.on&&T.el){var g=T.el.querySelector(".cd-tag span");if(g)g.textContent=T.lg==="tr"?"Bu tarayıcıda ses yok, altyazıyla izle":"No voice in this browser, follow the captions";}},3500);}
+          u.onstart=function(){T.heard=true;};
+          u.onend=function(){T.speaking=false;var rem=est*0.6*FAST()-(performance.now()-ts0);setTimeout(fin,Math.max(0,rem));};u.onerror=function(){T.speaking=false;};
+          speechSynthesis.speak(u);
+          var guard=setTimeout(function(){T.speaking=false;},est*3+4000);
+          fin=function(){clearTimeout(guard);fin0();};
+        }
+      }catch(e){T.speaking=false;}
+    });
+  }
+  function sub(txt){if(!T.el)return;var s=T.el.querySelector(".cd-sub");s.textContent=txt;s.classList.toggle("on",!!txt&&T.cc);}
+  async function say(tok,pair,fn){
+    var txt=TX(pair),parts=txt.match(/[^.!?…]+[.!?…]*\s*/g)||[txt];
+    var act=fn?Promise.resolve().then(fn).catch(function(e){if(e==="skip")throw e;}):null;
+    for(var i=0;i<parts.length;i++){var p=parts[i].trim();if(!p)continue;sub(p);await speakOne(p,tok);chk(tok);await wait(tok,170+Math.random()*180);}
+    if(act)await act;chk(tok);
+  }
+  /* ---- imleç: hedefi canlı izleyen, insan gibi eğri + hafif aşma ---- */
+  function cur(){return T.el.querySelector(".cd-cur");}
+  function put(x,y){T.cur.x=x;T.cur.y=y;cur().style.transform="translate("+x+"px,"+y+"px)";}
+  function rectOf(t){var el=typeof t==="string"?document.querySelector(t):t;if(!el||!el.getBoundingClientRect)return null;var r=el.getBoundingClientRect();if(!r.width&&!r.height)return null;return r;}
+  function tgt(t,fx,fy){return function(){var r=rectOf(t);if(!r)return null;return {x:Math.max(6,Math.min(innerWidth-6,r.left+r.width*(fx==null?.5:fx))),y:Math.max(6,Math.min(innerHeight-6,r.top+r.height*(fy==null?.5:fy)))};};}
+  function moveTo(tok,get,ms){
+    return new Promise(function(res){
+      var e0=get();if(!e0){res(false);return;}
+      T.follow=null;T.moving=true;
+      var sx=T.cur.x,sy=T.cur.y,L0=Math.hypot(e0.x-sx,e0.y-sy)||1;
+      var dur=(ms||(300+300*Math.log2(1+L0/40)))*FAST(),bow=(Math.random()-.5)*Math.min(150,L0*.3),t0=performance.now(),last=t0;
+      function st(now){
+        if(!T.on||tok!==T.tok){T.moving=false;res(false);return;}
+        if(T.paused){t0+=now-last;last=now;requestAnimationFrame(st);return;}last=now;
+        var e=get()||e0,dx=e.x-sx,dy=e.y-sy,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+        var k=Math.min(1,(now-t0)/dur),m=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+        var ov=1+0.035*Math.sin(Math.PI*Math.min(1,k*1.15))*(k>.75?(1-k)*4:0);
+        put(sx+dx*m*ov+nx*bow*Math.sin(Math.PI*m)*(1-k*.3),sy+dy*m*ov+ny*bow*Math.sin(Math.PI*m)*(1-k*.3));
+        if(k<1)requestAnimationFrame(st);else{T.moving=false;put(e.x,e.y);T.follow=get;res(true);}
+      }
+      requestAnimationFrame(st);
+    });
+  }
+  function followLoop(){
+    if(!T.on)return;
+    if(!T.moving&&!T.paused&&T.follow){var e=T.follow();if(e){put(T.cur.x+(e.x-T.cur.x)*.35,T.cur.y+(e.y-T.cur.y)*.35);}}
+    requestAnimationFrame(followLoop);
+  }
+  async function pointAt(tok,t,fx,fy,ms){var el=typeof t==="string"?document.querySelector(t):t;if(!el)return null;var ok=await moveTo(tok,tgt(el,fx,fy),ms);chk(tok);return ok?el:null;}
+  function ripple(){var c=T.el.querySelector(".cd-rip");c.style.left=T.cur.x+"px";c.style.top=T.cur.y+"px";c.classList.remove("go");void c.offsetWidth;c.classList.add("go");var cu=cur();cu.classList.add("dn");setTimeout(function(){cu.classList.remove("dn");},150);}
+  function tap(el,x,y){["pointerdown","mousedown","pointerup","mouseup","click"].forEach(function(n){try{var Ev=/^pointer/.test(n)?PointerEvent:MouseEvent;el.dispatchEvent(new Ev(n,{bubbles:true,cancelable:true,view:window,clientX:x==null?T.cur.x:x,clientY:y==null?T.cur.y:y,button:0,buttons:(n==="pointerdown"||n==="mousedown")?1:0,pointerType:"mouse",isPrimary:true,pointerId:1}));}catch(e){}});}
+  async function click(tok,t,fx,fy,ms){var el=await pointAt(tok,t,fx,fy,ms);if(!el)return null;await wait(tok,170);ripple();tap(el);await wait(tok,300);return el;}
+  async function drag(tok,el,pts){
+    function ev(n,p,b){try{el.dispatchEvent(new PointerEvent(n,{bubbles:true,cancelable:true,clientX:p[0],clientY:p[1],button:0,buttons:b,pointerType:"mouse",isPrimary:true,pointerId:1}));}catch(e){}var m=n.replace("pointer","mouse");try{el.dispatchEvent(new MouseEvent(m,{bubbles:true,cancelable:true,clientX:p[0],clientY:p[1],button:0,buttons:b,view:window}));}catch(e){}}
+    var f=pts[0];await moveTo(tok,function(){return {x:f[0],y:f[1]};},520);chk(tok);T.follow=null;ev("pointerdown",f,1);
+    for(var i=1;i<pts.length;i++){put(pts[i][0],pts[i][1]);ev("pointermove",pts[i],1);await wait(tok,34);}
+    ev("pointerup",pts[pts.length-1],0);await wait(tok,220);
+  }
+  async function typeIn(tok,el,txt,enter){
+    try{el.focus();}catch(e){}
+    for(var i=0;i<txt.length;i++){var ch=txt[i];
+      if(el.isContentEditable){document.execCommand("insertText",false,ch);}else{el.value=(el.value||"")+ch;el.dispatchEvent(new Event("input",{bubbles:true}));}
+      try{el.dispatchEvent(new KeyboardEvent("keydown",{key:ch,bubbles:true}));el.dispatchEvent(new KeyboardEvent("keyup",{key:ch,bubbles:true}));}catch(e){}
+      await wait(tok,65+Math.random()*100+(ch===" "?50:0)+(Math.random()<.06?220:0));}
+    if(enter){await wait(tok,280);["keydown","keypress","keyup"].forEach(function(n){el.dispatchEvent(new KeyboardEvent(n,{key:"Enter",code:"Enter",keyCode:13,which:13,bubbles:true}));});await wait(tok,520);}
+  }
+  var KC={ArrowLeft:37,ArrowUp:38,ArrowRight:39,ArrowDown:40,w:87,a:65,s:83,d:68," ":32,Enter:13};
+  function key(k,up){var e=new KeyboardEvent(up?"keyup":"keydown",{key:k,code:k.length===1?"Key"+k.toUpperCase():k,keyCode:KC[k]||0,which:KC[k]||0,bubbles:true,cancelable:true});document.dispatchEvent(e);window.dispatchEvent(e);}
+  function press(k){key(k,false);key(k,true);}
+  /* ---- OS yardımcıları ---- */
+  function closeAll(){try{wins.slice().forEach(function(w){closeWin(w);});}catch(e){}}
+  async function open(tok,id){
+    try{revealDock(true);}catch(e){}await wait(tok,600);
+    var el=document.querySelector("#d-"+id);
+    if(el&&rectOf(el)){await click(tok,el,.5,.5);}
+    if(!wins.some(function(w){return w.app===id;}))openApp(id);
+    try{revealDock(false);}catch(e){}await wait(tok,1100);
+  }
+  function q(sel){var w=document.querySelector(".win.focus")||document.querySelector(".win:last-of-type");return w?w.querySelectorAll(sel):[];}
+  function btnBy(re){var b=q("button");for(var i=0;i<b.length;i++)if(re.test(b[i].textContent))return b[i];return null;}
+  async function signInDemo(tok){
+    var o=T.el.querySelector(".cd-login");o.classList.add("on");
+    var pw=o.querySelector(".cd-dots");pw.textContent="";await wait(tok,900);
+    for(var i=0;i<8;i++){pw.textContent+="●";await wait(tok,170+Math.random()*140);}
+    await wait(tok,500);var hn=o.querySelector(".cd-hint");hn.textContent=T.lg==="tr"?"Tekrar hoş geldin, COED":"Welcome back, COED";o.classList.add("ok");await wait(tok,1500);o.classList.remove("on");o.classList.remove("ok");hn.textContent=T.lg==="tr"?"Parolanı gir":"Enter your password";
+  }
+  function chapter(i){T.i=i;var c=T.el.querySelector(".cd-ch");c.textContent=(i+1)+" / "+CH.length+"  ·  "+TX(CH[i][0]);}
+  /* ================= senaryo ================= */
+  var CH=[
+  [["Hello, I'm COED","Merhaba, ben COED"],async function(k){
+    closeAll();await wait(k,800);
+    await say(k,["Hey there! My name is COED, and for the next few minutes I'm going to show you everything about CloudOS.","Merhaba! Benim adım COED ve önümüzdeki birkaç dakika boyunca sana CloudOS'u baştan sona göstereceğim."]);
+    await say(k,["Don't worry, there's nothing to install and nothing to download. Just sit back, relax, and I'll walk you through it like we're sitting side by side.","Hiç endişelenme, kurman ya da indirmen gereken hiçbir şey yok. Arkana yaslan, ben seni yan yana oturuyormuşuz gibi adım adım gezdireyim."]);
+    await say(k,["One quick thing before we start. My username inside CloudOS is also COED, so whenever you see that name on the screen, that's me.","Başlamadan önce küçük bir not. CloudOS içindeki kullanıcı adım da COED, yani ekranda bu ismi görürsen o benim."]);
+    await say(k,["And I won't just talk. I'll actually use the apps and play the games for you. Alright, let's dive in!","Ayrıca sadece anlatmayacağım; uygulamaları gerçekten kullanacak ve oyunları senin için oynayacağım. Hadi başlayalım!"]);
+  }],
+  [["What is CloudOS?","CloudOS nedir?"],async function(k){
+    await say(k,["So, what exactly is CloudOS? It's a complete desktop operating system that runs inside a single browser tab.","Peki CloudOS tam olarak nedir? Tek bir tarayıcı sekmesinin içinde çalışan, eksiksiz bir masaüstü işletim sistemi."]);
+    await say(k,["Think of the computer you use every day. A menu bar at the top, a dock at the bottom, windows you can drag around, folders, files, apps. CloudOS has all of that, and it all lives right here in your browser.","Her gün kullandığın bilgisayarı düşün. Üstte menü çubuğu, altta dock, sürükleyebildiğin pencereler, klasörler, dosyalar, uygulamalar. CloudOS'ta hepsi var ve hepsi doğrudan tarayıcının içinde çalışıyor."]);
+    await say(k,["It works on computers, on tablets, and even on phones. You open the page, and a few seconds later you have a whole computer in front of you.","Bilgisayarda, tablette ve hatta telefonda çalışıyor. Sayfayı açıyorsun ve birkaç saniye sonra karşında koca bir bilgisayar var.",],async function(){
+      try{await pointAt(k,"#icons",.3,.3);await pointAt(k,"#wid",.5,.3);}catch(e){if(e==="skip")throw e;}
+    });
+    await say(k,["Everything you create, your notes, your drawings, your files, stays on your own device. Nothing gets uploaded anywhere. It's yours.","Oluşturduğun her şey, yani notların, çizimlerin, dosyaların kendi cihazında kalıyor. Hiçbir şey bir yere yüklenmiyor. Hepsi senin."]);
+  }],
+  [["Why you'll love it","Neden seveceksin?"],async function(k){
+    await say(k,["So why will you love it? First, it's fast to start. No installation, no waiting, no updates to download.","Peki neden seveceksin? Önce, başlaması çok hızlı. Kurulum yok, bekleme yok, indirilecek güncelleme yok."]);
+    await say(k,["Second, it's beautiful. Thirty two wallpapers, including live ones, light and dark mode, smooth animations and a glassy design that looks right at home on any screen.","İkincisi, çok güzel. Canlı olanlar dahil otuz iki duvar kâğıdı, açık ve koyu mod, akıcı animasyonlar ve her ekranda yakışan cam gibi bir tasarım."]);
+    await say(k,["Third, it's packed with apps. A terminal, drawing studio, notes, calendar, music, a browser, even games, and a spooky horror game called Neighbor.","Üçüncüsü, uygulama dolu. Terminal, çizim stüdyosu, notlar, takvim, müzik, tarayıcı, oyunlar ve Neighbor adında ürkütücü bir korku oyunu bile var."]);
+    await say(k,["And it speaks your language. CloudOS comes in English, Turkish, Spanish, German and French.","Üstelik senin dilini konuşuyor. CloudOS İngilizce, Türkçe, İspanyolca, Almanca ve Fransızca olarak kullanılabiliyor."]);
+  }],
+  [["Getting in","Giriş yapmak"],async function(k){
+    await say(k,["Okay, so how do you get in? It's really simple. You just open the CloudOS page in your browser. That's it. No store, no signup page somewhere else.","Peki nasıl giriş yapılır? Çok basit. CloudOS sayfasını tarayıcında açıyorsun, hepsi bu. Mağaza yok, başka bir yerde üyelik sayfası yok."]);
+    await say(k,["The first time you visit, CloudOS helps you set things up. You pick your language, you choose a name, and you choose a password if you want one. Mine is COED, of course.","İlk girişte CloudOS kurulumu sana yaptırıyor. Dilini seçiyorsun, bir isim belirliyorsun ve istersen bir parola koyuyorsun. Benimki tabii ki COED."]);
+    await say(k,["After that, every time you start CloudOS, you'll see the lock screen. Let me show you how signing in looks.","Sonrasında CloudOS'u her açtığında kilit ekranını göreceksin. Giriş yapmanın nasıl göründüğünü göstereyim."],async function(){await wait(k,600);});
+    await signInDemo(k);chk(k);
+    await say(k,["You type your password, press Enter, and you're on your desktop. If you ever forget it, you can reset it, but be careful, because resetting removes the data saved on that device.","Parolanı yazıyorsun, Enter'a basıyorsun ve masaüstündesin. Unutursan sıfırlayabilirsin ama dikkat et, sıfırlamak o cihazdaki kayıtlı verileri siler."]);
+    await say(k,["If you prefer, you can also sign in with a Google account right from the same screen.","İstersen aynı ekrandan Google hesabınla da giriş yapabilirsin."]);
+    await say(k,["One more useful thing. As soon as you tap anywhere, CloudOS goes full screen, so it feels like a real computer. The Escape key won't kick you out, on purpose. To leave full screen, press the button on the Dynamic Island, or press F11.","Bir şey daha. Herhangi bir yere dokunduğunda CloudOS tam ekran oluyor ve gerçek bir bilgisayar gibi hissettiriyor. Esc tuşu seni dışarı atmıyor, bu bilerek böyle. Tam ekrandan çıkmak için Dinamik Ada'daki düğmeye bas ya da F11'e bas."]);
+  }],
+  [["The desktop","Masaüstü"],async function(k){
+    closeAll();
+    await say(k,["Now, let's look around the desktop. Up at the top is the menu bar, with the File, Window and Help menus, plus the clock and the status icons.","Şimdi masaüstüne bakalım. Üstte menü çubuğu var; Dosya, Pencere ve Yardım menüleri, saat ve durum simgeleri orada."],async function(){await pointAt(k,"#menubar, .menubar, #mb",.15,.5);});
+    await say(k,["On the left are your desktop icons. Neighbor, this tour, your hard drive, your to do list and the System Settings. Double click, or double tap on a touch screen, to open them.","Solda masaüstü simgeleri var. Neighbor, bu tanıtım, sabit disk, yapılacaklar listen ve Sistem Ayarları. Açmak için çift tıkla, dokunmatik ekranda çift dokun."],async function(){
+      var ic=document.querySelectorAll(".dicon");if(ic[0])await pointAt(k,ic[0]);if(ic[3])await pointAt(k,ic[3]);
+    });
+    await say(k,["On the right there are widgets. A clock, a focus timer, and a sticky note you can actually type on.","Sağda widget'lar var. Bir saat, bir odak zamanlayıcısı ve gerçekten yazı yazabildiğin bir yapışkan not."],async function(){await pointAt(k,"#wid");});
+    await say(k,["Right click on the desktop to create folders, new text files, change the wallpaper, or switch dark mode. On a touch screen, just double tap.","Masaüstüne sağ tıklayarak klasör, yeni metin dosyası oluşturabilir, duvar kâğıdını değiştirebilir ya da koyu moda geçebilirsin. Dokunmatik ekranda çift dokunman yeterli."]);
+    await say(k,["Press Control and Space to open Spotlight, a quick search where you can find any app or file by typing its name.","Control ve Boşluk tuşlarına basarak Spotlight'ı aç; adını yazarak istediğin uygulamayı ya da dosyayı hemen bulabilirsin."]);
+  }],
+  [["The Dock","Dock"],async function(k){
+    await say(k,["Here's something a little different. When you're inside an app, the dock tucks itself away so it never gets in your way.","Burada biraz farklı bir şey var. Bir uygulamanın içindeyken dock kendini gizliyor, böylece asla yolunda durmuyor."]);
+    await say(k,["To bring it back, press and hold the little bar at the bottom of the screen, and swipe up. A plain tap won't open it, so you'll never open it by accident.","Geri getirmek için ekranın altındaki küçük çubuğa basılı tutup yukarı kaydır. Sadece dokunmak açmaz, yani yanlışlıkla açılmaz."],async function(){
+      try{openApp("notes");}catch(e){}await wait(k,1000);
+      await moveTo(k,function(){return {x:innerWidth/2,y:innerHeight-9};},900);chk(k);T.follow=null;ripple();await wait(k,220);
+      for(var i=0;i<9;i++){put(T.cur.x,T.cur.y-7);if(i===5)revealDock(true);await wait(k,42);}
+    });
+    await say(k,["There it is! The dock holds your favorite apps, and the Launchpad icon on the far left shows every app in one place.","İşte karşında! Dock favori uygulamalarını tutuyor, en soldaki Launchpad simgesi ise tüm uygulamaları tek yerde gösteriyor."]);
+    await say(k,["Tap anywhere outside the dock, and it slides away again.","Dock'un dışında bir yere dokunduğunda tekrar kayıp gidiyor."],async function(){await wait(k,600);revealDock(false);});
+    closeAll();
+  }],
+  [["Dynamic Island","Dinamik Ada"],async function(k){
+    await say(k,["Up at the top center, you probably noticed this little black pill. That's the Dynamic Island, one of my favorite parts of CloudOS.","Üst ortada küçük siyah bir hap fark etmişsindir. Bu Dinamik Ada, CloudOS'un en sevdiğim yerlerinden biri."]);
+    await say(k,["It's where notifications show up, it can display timers and music that's playing, and it also holds the full screen button we talked about.","Bildirimler burada çıkıyor, sayaçları ve çalan müziği gösterebiliyor, ayrıca az önce konuştuğumuz tam ekran düğmesi de burada."],async function(){await pointAt(k,"#isl");});
+    await say(k,["It expands smoothly when something happens, and shrinks back when it's done. On phones it stays out of the way, so you get the whole screen.","Bir şey olduğunda akıcı şekilde genişliyor, iş bitince küçülüyor. Telefonlarda ise yoldan çekiliyor, böylece tüm ekran senin oluyor."]);
+  }],
+  [["Settings & wallpapers","Ayarlar ve duvar kâğıtları"],async function(k){
+    closeAll();
+    await say(k,["Let's make this place feel like yours. I'll open System Settings.","Burayı kendine ait hissettirelim. Sistem Ayarları'nı açıyorum."]);
+    await open(k,"settings");
+    await say(k,["Here you can switch between light and dark mode, pick an accent color, and my favorite, change the wallpaper. There are thirty two of them.","Burada açık ve koyu mod arasında geçiş yapabilir, vurgu rengini seçebilir ve en sevdiğim özellik olan duvar kâğıdını değiştirebilirsin. Tam otuz iki tane var."],async function(){
+      var wp=q(".wp");for(var i of [3,8,13,21,26]){if(wp[i]){await click(k,wp[i],.5,.5);await wait(k,1300);}}
+    });
+    await say(k,["The last few are live wallpapers, drawn in real time. Waves, stars, glowing lava. They move on their own, and they're really relaxing.","Son birkaçı canlı duvar kâğıtları, gerçek zamanlı çiziliyor. Dalgalar, yıldızlar, parlayan lav. Kendi kendine hareket ediyorlar ve çok rahatlatıcılar."],async function(){var wp=q(".wp");for(var i of [29,30,31]){if(wp[i]){await click(k,wp[i],.5,.5);await wait(k,1700);}}});
+    await say(k,["Let me try dark mode for a second.","Bir saniyeliğine koyu modu deneyeyim."],async function(){var b=btnBy(/dark|koyu/i);if(b){await click(k,b);}await wait(k,1900);});
+    await say(k,["Nice. And back to light mode, with a calm wallpaper.","Güzel. Şimdi sakin bir duvar kâğıdıyla açık moda dönüyorum."],async function(){var b=btnBy(/light|a[çc][ıi]k/i);if(b)await click(k,b);var wp=q(".wp");if(wp[1])await click(k,wp[1]);await wait(k,900);});
+    closeAll();
+  }],
+  [["The browser","Tarayıcı"],async function(k){
+    await say(k,["CloudOS also has a web browser, so you can search and visit websites without ever leaving your desktop. Let me open it.","CloudOS'ta bir web tarayıcısı da var; masaüstünden hiç çıkmadan arama yapabilir ve sitelere girebilirsin. Açayım."]);
+    await open(k,"browser");
+    await say(k,["It supports multiple tabs, an address bar that doubles as a search box, and it opens real websites inside its own window.","Birden fazla sekmeyi, aynı zamanda arama kutusu olan bir adres çubuğunu destekliyor ve gerçek siteleri kendi penceresinde açıyor."],async function(){var a=document.querySelector(".win.focus input");if(a)await pointAt(k,a);await wait(k,1200);});
+    closeAll();
+  }],
+  [["Terminal","Terminal"],async function(k){
+    await say(k,["If you like typing commands, CloudOS has a Terminal that feels real. Let me open it.","Komut yazmayı seviyorsan CloudOS'ta gerçek gibi hissettiren bir Terminal var. Açıyorum."]);
+    await open(k,"term");
+    function tin(){return document.querySelector(".win.focus input, .win.focus textarea");}
+    await say(k,["First, neofetch, which shows a nice summary of the system.","Önce neofetch yazıyorum; sistemin güzel bir özetini gösteriyor."],async function(){var i=tin();if(i){await click(k,i);await typeIn(k,i,"neofetch",true);}await wait(k,1200);});
+    await say(k,["Then, who am I? Let's ask the system.","Sonra, ben kimim? Sisteme soralım."],async function(){var i=tin();if(i)await typeIn(k,i,"whoami",true);await wait(k,900);});
+    await say(k,["Type help any time to see every command. There are plenty, and some are just for fun.","İstediğin zaman help yazıp tüm komutları görebilirsin. Çok sayıda komut var ve bazıları sadece eğlence için."],async function(){var i=tin();if(i)await typeIn(k,i,"help",true);await wait(k,1500);});
+    closeAll();
+  }],
+  [["Drawing Studio","Çizim Stüdyosu"],async function(k){
+    await say(k,["Feeling creative? Let's open Drawing Studio.","Yaratıcı hissediyor musun? Çizim Stüdyosu'nu açalım."]);
+    await open(k,"paint");
+    await say(k,["You get brushes, colors and a big canvas. I'll draw a little house with a sun. Nothing fancy, but it shows how smooth it feels.","Fırçalar, renkler ve büyük bir tuval var. Güneşli küçük bir ev çizeceğim. Süslü bir şey değil ama ne kadar akıcı olduğunu gösteriyor."],async function(){
+      var cv=document.querySelector(".win.focus canvas");if(!cv)return;var r=cv.getBoundingClientRect(),X=r.left+r.width/2,Y=r.top+r.height/2,sw=q(".sw");
+      async function col(i){if(sw[i])await click(k,sw[i]);}
+      function ln(a,b,n){var o=[];for(var i=0;i<=n;i++)o.push([a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);return o;}
+      await col(5);await drag(k,cv,ln([X-160,Y+90],[X+160,Y+90],14));
+      await col(8);await drag(k,cv,ln([X-80,Y+90],[X-80,Y-20],8).concat(ln([X-80,Y-20],[X+70,Y-20],10),ln([X+70,Y-20],[X+70,Y+90],8)));
+      await col(4);await drag(k,cv,ln([X-100,Y-20],[X-5,Y-85],8).concat(ln([X-5,Y-85],[X+90,Y-20],8),ln([X+90,Y-20],[X-100,Y-20],12)));
+      await col(0);await drag(k,cv,ln([X-45,Y+90],[X-45,Y+25],6).concat(ln([X-45,Y+25],[X-5,Y+25],4),ln([X-5,Y+25],[X-5,Y+90],6)));
+      await col(3);var c=[];for(var i=0;i<=24;i++)c.push([X+130+34*Math.cos(i/24*6.283-1.57),Y-90+34*Math.sin(i/24*6.283-1.57)]);await drag(k,cv,c);
+    });
+    await say(k,["And there it is, a house with a sun. I won't win any art contests, but you get the idea.","İşte bir ev ve bir güneş. Sanat yarışmasını kazanmam ama fikri anladın."]);
+    closeAll();
+  }],
+  [["Notes & Reminders","Notlar ve Anımsatıcılar"],async function(k){
+    await say(k,["For everyday stuff, there's Notes. Let me write something down.","Günlük işler için Notlar var. Bir şeyler yazayım."]);
+    await open(k,"notes");
+    await say(k,["A quick idea.","Hızlı bir fikir."],async function(){var t=document.querySelector(".win.focus textarea, .win.focus [contenteditable]");if(t){await click(k,t,.5,.4);await typeIn(k,t,T.lg==="tr"?"Arkadaşlara CloudOS'u göstermeyi unutma!":"Remember to show my friends CloudOS today!",false);}await wait(k,900);});
+    await say(k,["Everything is saved automatically, so it'll be right there next time.","Her şey otomatik kaydediliyor, yani bir sonraki sefer hemen burada olacak."]);
+    closeAll();
+    await say(k,["And Reminders keeps your to do list in order. I'll add something simple.","Anımsatıcılar ise yapılacaklar listeni düzenli tutuyor. Basit bir şey ekleyeyim."]);
+    await open(k,"reminders");
+    await say(k,["Finish the video. Done.","Videoyu bitir. Tamam."],async function(){var t=document.querySelector(".win.focus input");if(t){await click(k,t);await typeIn(k,t,T.lg==="tr"?"CloudOS videosunu bitir":"Finish the CloudOS video",true);}await wait(k,800);});
+    closeAll();
+  }],
+  [["Calendar, Clock & Calculator","Takvim, Saat ve Hesap Makinesi"],async function(k){
+    await say(k,["Next, the Calendar. It shows the month, and it always knows what day it is.","Sırada Takvim var. Ayı gösteriyor ve hangi gün olduğunu her zaman biliyor."]);
+    await open(k,"calendar");await wait(k,1800);closeAll();
+    await say(k,["There's a Clock app too, with world time, a stopwatch and timers.","Bir de Saat uygulaması var; dünya saatleri, kronometre ve zamanlayıcılar içeriyor."]);
+    await open(k,"clock");await wait(k,1800);closeAll();
+    await say(k,["And of course, the Calculator. Twelve plus thirty four.","Ve tabii ki Hesap Makinesi. On iki artı otuz dört."]);
+    await open(k,"calc");
+    await say(k,["Forty six. Easy.","Kırk altı. Kolay."],async function(){var seq=["1","2","+","3","4","="];for(var s of seq){var bs=q("button");for(var i=0;i<bs.length;i++){if(bs[i].textContent.trim()===s){await click(k,bs[i],.5,.5,520);break;}}}await wait(k,900);});
+    closeAll();
+  }],
+  [["Piano & Music","Piyano ve Müzik"],async function(k){
+    await say(k,["Now something fun. CloudOS has a Piano. You can play it with your mouse, or with your fingers on a touch screen.","Şimdi eğlenceli bir şey. CloudOS'ta Piyano var; fareyle ya da dokunmatik ekranda parmaklarınla çalabilirsin."]);
+    await open(k,"piano");
+    await say(k,["Let me play a little melody for you.","Sana küçük bir melodi çalayım."],async function(){var ks=q(".piano .w");var seq=[1,3,5,7,5,3,1,4,6,8,6,4,2,4,6,8];for(var s of seq){if(ks[s]){var ok=await pointAt(k,ks[s],.5,.7,380);if(ok){tap(ks[s]);ripple();await wait(k,300);}}}await wait(k,700);});
+    await say(k,["Not bad, right? There's also a Music app with relaxing tracks, all royalty free and without any voices.","fena değil, değil mi? Ayrıca Müzik uygulamasında rahatlatıcı parçalar var; hepsi telifsiz ve sözsüz."]);
+    closeAll();
+  }],
+  [["Playing games","Oyun oynuyorum"],async function(k){
+    await say(k,["And what's a computer without games? CloudOS comes with several, and I'll play them right now. Let's start with 2048.","Oyunsuz bilgisayar olur mu? CloudOS'ta birkaç oyun var ve şimdi hepsini oynayacağım. 2048 ile başlayalım."]);
+    await open(k,"g2048");
+    await say(k,["You slide the tiles with the arrow keys and try to reach 2048. Left, up, right, down. It's easy to start and really hard to stop.","Ok tuşlarıyla kareleri kaydırıp 2048'e ulaşmaya çalışıyorsun. Sol, yukarı, sağ, aşağı. Başlamak kolay, bırakmak zor."],async function(){for(var m of ["ArrowLeft","ArrowUp","ArrowRight","ArrowDown","ArrowLeft","ArrowUp","ArrowRight","ArrowDown","ArrowLeft","ArrowDown","ArrowRight","ArrowUp"]){press(m);await wait(k,480);}});
+    closeAll();
+    await say(k,["Next, Snake. I steer with the arrow buttons. Careful with the walls!","Sıradaki Yılan. Ok tuşlarıyla yönlendiriyorum. Duvarlara dikkat!"]);
+    await open(k,"snake");
+    await say(k,["Up, right, down and around we go. Let's see how long I can survive.","Yukarı, sağ, aşağı ve dönüyoruz. Bakalım ne kadar hayatta kalacağım."],async function(){var cv=document.querySelector(".win.focus canvas");if(cv){await click(k,cv,.5,.5);}var seq=["ArrowUp","ArrowRight","ArrowDown","ArrowRight","ArrowUp","ArrowLeft","ArrowUp","ArrowRight","ArrowDown","ArrowLeft"];for(var m of seq){press(m);await wait(k,520);}});
+    closeAll();
+    await say(k,["And Minesweeper. I click a square and hope for the best.","Bir de Mayın Tarlası. Bir kareye tıklıyorum ve en iyisini umuyorum."]);
+    await open(k,"mines");
+    await say(k,["The numbers tell you how many mines are around. Let me try a few squares.","Sayılar etrafta kaç mayın olduğunu söylüyor. Birkaç kareyi deneyeyim."],async function(){var g=document.querySelector(".win.focus [style*='grid-template-columns']");var cells=g?g.children:[];var pick=[40,41,31,49,22,58];for(var p of pick){if(cells[p]){await click(k,cells[p],.5,.5,560);await wait(k,700);}}});
+    closeAll();
+  }],
+  [["Neighbor!","Neighbor!"],async function(k){
+    await say(k,["Now, let me tell you about the big one. Neighbor! It's a first person horror game, and it's built right into CloudOS. You'll find it on the desktop.","Şimdi büyük oyundan bahsedeyim. Neighbor! Birinci şahıs bir korku oyunu ve doğrudan CloudOS'un içinde. Masaüstünde bulabilirsin."],async function(){var ic=document.querySelectorAll(".dicon");if(ic[0])await pointAt(k,ic[0]);});
+    await say(k,["You play at night. You sneak around a creepy house, search every room, find keys, open doors, and try not to get caught. And there's a mysterious basement that I'd honestly rather not talk about.","Geceleyin oynuyorsun. Ürkütücü bir evde sessizce dolaşıyor, her odayı arıyor, anahtar buluyor, kapı açıyor ve yakalanmamaya çalışıyorsun. Bir de gizemli bir bodrum var ki açıkçası hakkında konuşmak istemiyorum."]);
+    await say(k,["Let me open it and take a look at the menu.","Açıp menüye bir bakayım."],async function(){var ic=document.querySelectorAll(".dicon");if(ic[0]){await click(k,ic[0]);ripple();tap(ic[0]);tap(ic[0]);}await wait(k,2500);});
+    await say(k,["It has two different endings. If you find the way out, you escape. If not, well, you won't enjoy the other one. I won't spoil it for you.","İki farklı sonu var. Çıkış yolunu bulursan kaçıyorsun. Bulamazsan, diğer sondan pek hoşlanmazsın. Seni spoiler'a boğmayacağım."],async function(){await wait(k,1200);});
+    closeAll();
+    await say(k,["It's best played with headphones, in the dark, and with a friend next to you, so you can jump together.","En iyisi kulaklıkla, karanlıkta ve yanında bir arkadaşla oynamak; böylece birlikte korkup zıplayabilirsiniz."]);
+  }],
+  [["Files, Monitor & AI","Dosyalar, İzleyici ve Yapay Zeka"],async function(k){
+    await say(k,["There's a file manager too. The Files app lets you browse folders, create new ones, move things around and open your documents.","Bir de dosya yöneticisi var. Dosyalar uygulamasıyla klasörlere göz atabilir, yenilerini oluşturabilir, bir şeyleri taşıyabilir ve belgelerini açabilirsin."]);
+    await open(k,"files");await wait(k,2000);closeAll();
+    await say(k,["Activity Monitor shows what's running and lets you close apps that aren't responding.","Etkinlik İzleyici nelerin çalıştığını gösteriyor ve yanıt vermeyen uygulamaları kapatmana izin veriyor."]);
+    await open(k,"monitor");await wait(k,2000);closeAll();
+    await say(k,["And there's even an AI assistant app. You can connect your own free API key, and CloudOS figures out which provider it belongs to.","Hatta bir yapay zeka asistanı uygulaması bile var. Kendi ücretsiz API anahtarını bağlayabilirsin, CloudOS anahtarın hangi sağlayıcıya ait olduğunu kendisi buluyor."]);
+  }],
+  [["Tips & a warning","İpuçları ve bir uyarı"],async function(k){
+    await say(k,["Let me leave you with a few tips. Double click, or double tap, to open things. Right click, or double tap on a touch screen, for menus. And swipe up from the bottom bar to bring up the dock.","Sana birkaç ipucu bırakayım. Bir şeyi açmak için çift tıkla ya da çift dokun. Menüler için sağ tıkla ya da dokunmatik ekranda çift dokun. Dock'u getirmek için alt çubuktan yukarı kaydır."]);
+    await say(k,["If something ever goes wrong, you can restart CloudOS from the menu, and your files will still be there.","Bir şey ters giderse CloudOS'u menüden yeniden başlatabilirsin, dosyaların yine yerinde olacak."]);
+    await say(k,["Oh, and one more thing. You might notice a text file on the desktop called FREE dot t x t. My honest advice is... don't open it. Some files are better left closed.","Ah, bir şey daha. Masaüstünde FREE nokta t x t adında bir metin dosyası görebilirsin. Dürüst tavsiyem... açma. Bazı dosyalar kapalı kalsa daha iyi."]);
+    await say(k,["I'm just saying. Don't say I didn't warn you.","Sadece söylüyorum. Uyarmadı deme."]);
+  }],
+  [["Thank you","Teşekkürler"],async function(k){
+    await say(k,["And that's CloudOS! A whole desktop, in a tab, on any device, ready for you to explore.","İşte CloudOS bu! Bir sekmenin içinde, her cihazda, keşfetmeni bekleyen koca bir masaüstü."]);
+    await say(k,["I hope you enjoyed this little tour. Open it, play with it, make it yours, and tell your friends about it.","Umarım bu küçük turu beğenmişsindir. Aç, kurcala, kendine göre düzenle ve arkadaşlarına anlat."]);
+    await say(k,["Thanks so much for watching. I'm COED, and I'll see you inside CloudOS. Take care!","İzlediğin için çok teşekkür ederim. Ben COED, seni CloudOS'un içinde görürüm. Kendine iyi bak!"]);
+    await wait(k,1500);
+  }]
+  ];
+  function estimate(){
+    var tot=0;T.est=[];
+    var src=CH.map(function(c){return c[1].toString();});
+    src.forEach(function(s,i){var re=/say\(k,\["((?:[^"\\]|\\.)*)","((?:[^"\\]|\\.)*)"/g,mm,w=0,m=[];while((mm=re.exec(s))){m.push(1);w+=(T.lg==="tr"?mm[2]:mm[1]).split(/\s+/).length;}T.est.push(tot);tot+=w*.42+m.length*1.2+8;});
+    T.tot=tot;
+  }
+
+  function card(){
+    if(T.on||document.querySelector(".cd-card"))return;var tr=S.lang==="tr";
+    var c=document.createElement("div");c.className="cd-card";c.style.cssText="position:fixed;inset:0;z-index:2147483001;display:grid;place-items:center;background:rgba(5,6,12,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;text-align:center;font-family:-apple-system,system-ui,sans-serif;padding:16px;box-sizing:border-box";
+    c.innerHTML='<div style="max-width:420px"><div style="width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#bf5af2);display:grid;place-items:center;font-size:38px;font-weight:700;margin:0 auto 14px">C</div><div style="font-size:24px;font-weight:700">'+(tr?"COED'in CloudOS hesabı":"COED's CloudOS account")+'</div><p style="opacity:.8;font-size:15px;line-height:1.4">'+(tr?"Bu tur COED'in kendi hesabında geçiyor; senin dosyalarına ve ayarlarına dokunmaz. Tur bitince kendi hesabına dönersin. Sesi duymak için aç.":"This tour runs in COED's own account and never touches your files or settings. When it ends you go back to your own account. Turn your sound on.")+'</p><button class="cd-go" style="all:unset;cursor:pointer;margin-top:10px;padding:12px 30px;border-radius:14px;background:#0a84ff;font-size:16px;font-weight:600">▶ '+(tr?"Turu başlat":"Start the tour")+'</button><div><button class="cd-no" style="all:unset;cursor:pointer;margin-top:14px;font-size:13px;opacity:.7;text-decoration:underline">'+(tr?"Vazgeç, hesabıma dön":"Cancel and go back")+'</button></div></div>';
+    document.body.appendChild(c);
+    c.querySelector(".cd-go").onclick=function(){c.remove();begin();};c.querySelector(".cd-no").onclick=function(){tourExit();};
+  }
+  /* ---- arayüz ---- */
+  function build(){
+    var css=document.getElementById("cd-css");if(css)css.remove();
+    css=document.createElement("style");css.id="cd-css";css.textContent=
+    "body.cd-on,body.cd-on *{cursor:none!important}"+
+    ".cd-root{position:fixed;inset:0;z-index:2147483000;pointer-events:none;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif}"+
+    ".cd-cur{position:absolute;left:0;top:0;width:26px;height:34px;transform:translate(80px,80px);filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));transition:scale .12s;will-change:transform}.cd-cur.dn{scale:.82}"+
+    ".cd-rip{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:2px solid rgba(255,255,255,.95);opacity:0}.cd-rip.go{animation:cdrip .55s ease-out}@keyframes cdrip{0%{transform:scale(.5);opacity:.95}100%{transform:scale(1.9);opacity:0}}"+
+    ".cd-sub{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);transform:translateX(-50%);max-width:min(88vw,840px);padding:10px 18px;border-radius:14px;background:rgba(10,10,14,.78);color:#fff;font-size:clamp(14px,1.9vw,20px);line-height:1.35;text-align:center;opacity:0;transition:opacity .25s;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.cd-sub.on{opacity:1}"+
+    ".cd-bar{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:30px;background:rgba(10,10,14,.84);color:#fff;font-size:12.5px;pointer-events:auto;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);white-space:nowrap;max-width:96vw}"+
+    ".cd-bar button{all:unset;cursor:pointer!important;min-width:30px;height:30px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:13px;padding:0 4px;box-sizing:border-box}.cd-bar button:hover{background:rgba(255,255,255,.28)}.cd-bar button.off{opacity:.45}"+
+    ".cd-ch{opacity:.85;overflow:hidden;text-overflow:ellipsis;max-width:26vw}.cd-tm{opacity:.75;font-variant-numeric:tabular-nums}"+
+    ".cd-prog{width:130px;height:12px;display:grid;align-items:center;cursor:pointer!important}.cd-prog u{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden;text-decoration:none}.cd-prog i{display:block;height:100%;width:0;background:#0a84ff}"+
+    ".cd-menu{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 66px);transform:translateX(-50%);max-height:min(60vh,420px);overflow:auto;width:min(92vw,360px);padding:8px;border-radius:16px;background:rgba(14,14,20,.92);color:#fff;pointer-events:auto;display:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.cd-menu.on{display:block}.cd-menu div{padding:8px 10px;border-radius:10px;font-size:13.5px;cursor:pointer!important}.cd-menu div:hover,.cd-menu div.cur{background:rgba(255,255,255,.14)}"+
+    ".cd-tag{position:absolute;top:calc(env(safe-area-inset-top,0px) + 44px);left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:12px;background:rgba(10,10,14,.7);color:#fff;font-size:12px;display:flex;gap:7px;align-items:center}.cd-tag b{width:8px;height:8px;border-radius:50%;background:#ff453a;animation:cdb 1.4s infinite}@keyframes cdb{50%{opacity:.25}}"+
+    ".cd-intro{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#16213e,#05060b);color:#fff;opacity:0;transition:opacity .6s;pointer-events:none;text-align:center}.cd-intro.on{opacity:1}.cd-intro h1{font-size:clamp(34px,7vw,72px);margin:.2em 0;letter-spacing:-.03em;font-weight:700}.cd-intro p{opacity:.7;font-size:clamp(14px,2.4vw,22px);margin:0}"+
+    ".cd-login{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,12,24,.55);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);color:#fff;opacity:0;transition:opacity .5s;text-align:center}.cd-login.on{opacity:1}"+
+    ".cd-av{width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#bf5af2);display:grid;place-items:center;font-size:42px;font-weight:700;margin:0 auto 12px;box-shadow:0 8px 30px rgba(0,0,0,.4)}.cd-un{font-size:22px;font-weight:600}.cd-pw{margin:14px auto 8px;width:230px;height:38px;border-radius:19px;background:rgba(255,255,255,.18);display:grid;place-items:center}.cd-dots{letter-spacing:5px;font-size:15px;min-height:18px}.cd-hint{font-size:13px;opacity:.75}.cd-login.ok .cd-pw{background:rgba(48,209,88,.4)}"+
+    "@media(max-width:620px){.cd-ch{display:none}.cd-prog{width:64px}.cd-tag{top:calc(env(safe-area-inset-top,0px) + 54px)}.cd-sub{bottom:calc(env(safe-area-inset-bottom,0px) + 66px)}.cd-bar{gap:5px;padding:6px 8px}}";
+    document.head.appendChild(css);
+    var tr=T.lg==="tr";
+    var r=document.createElement("div");r.className="cd-root";r.innerHTML=
+      '<div class="cd-intro"><div><div style="font-size:64px">☁️</div><h1>'+(tr?"CloudOS nedir?":"What is CloudOS?")+'</h1><p>'+(tr?"COED ile rehberli tur":"A guided tour with COED")+'</p></div></div>'+
+      '<div class="cd-login"><div><div class="cd-av">C</div><div class="cd-un">COED</div><div class="cd-pw"><span class="cd-dots"></span></div><div class="cd-hint">'+(tr?"Parolanı gir":"Enter your password")+'</div></div></div>'+
+      '<div class="cd-tag"><b></b><span>'+(tr?"COED ile tur":"Tour with COED")+'</span></div>'+
+      '<div class="cd-sub"></div><div class="cd-menu"></div>'+
+      '<div class="cd-bar"><button class="cd-pv" title="Previous">⏮</button><button class="cd-pp" title="Pause / Play">⏸</button><button class="cd-nx" title="Next">⏭</button><span class="cd-ch"></span><div class="cd-prog" title="Seek"><u><i></i></u></div><span class="cd-tm">0:00</span><button class="cd-sp" title="Speed">1×</button><button class="cd-cc" title="Captions">CC</button><button class="cd-ls" title="Chapters">☰</button><button class="cd-x" title="Close">✕</button></div>'+
+      '<svg class="cd-cur" viewBox="0 0 26 34"><path d="M2 1 L2 25 L8 19.5 L12.5 30 L17 28 L12.5 18 L21 18 Z" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/></svg>'+
+      '<div class="cd-rip"></div>';
+    document.body.appendChild(r);return r;
+  }
+  function fmt(s){s=Math.floor(s);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+  function tickUI(){
+    if(!T.on||!T.el)return;var now=performance.now();if(!T.paused)T.acc+=(now-T.lastTick)/FAST();T.lastTick=now;
+    var s=T.acc/1000;T.el.querySelector(".cd-tm").textContent=fmt(s)+" / ~"+fmt(T.tot||600);T.el.querySelector(".cd-prog i").style.width=Math.min(100,s/(T.tot||600)*100)+"%";
+  }
+  function jumpTo(i){T.jump=Math.max(0,Math.min(CH.length-1,i));try{speechSynthesis.cancel();}catch(e){}T.speaking=false;T.tok++;}
+  async function run(){
+    var my=T.tok,i=0;
+    try{
+      var it=T.el.querySelector(".cd-intro");it.classList.add("on");await wait(my,2800);it.classList.remove("on");await wait(my,700);
+      while(i<CH.length){
+        if(!T.on)return;T.tok++;my=T.tok;chapter(i);T.acc=(T.est[i]||0)*1000;
+        try{await CH[i][1](my);}catch(e){if(e!=="skip")throw e;}
+        sub("");try{closeAll();}catch(e){}
+        if(T.jump!=null){i=T.jump;T.jump=null;}else i++;
+      }
+    }catch(e){if(e!=="skip")console.error(e);}
+    stop(true);
+  }
+  function start(){
+    if(T.on)return;
+    if(TOURMODE){card();return;}
+    if(!window.__COEDINPLACE&&tourEnter(17)){location.reload();return;}
+    begin();
+  }
+  function begin(){
+    if(T.on)return;
+    try{if(window.speechSynthesis){speechSynthesis.cancel();var pu=new SpeechSynthesisUtterance(" ");pu.volume=0;speechSynthesis.speak(pu);speechSynthesis.getVoices();}}catch(e){}
+    T.lg=(typeof S!=="undefined"&&S.lang==="tr")?"tr":"en";
+    T.on=true;T.warned=false;T.heard=false;T.paused=false;T.acc=0;T.lastTick=performance.now();T.tok++;T.jump=null;T.speed=1;T.cc=true;T.moving=false;T.follow=null;
+    T.saved={wp:S.wp,dark:S.dark,accent:S.accent};
+    estimate();T.el=build();document.body.classList.add("cd-on");
+    var mn=T.el.querySelector(".cd-menu");CH.forEach(function(c,i){var d=document.createElement("div");d.textContent=(i+1)+". "+TX(c[0]);d.onclick=function(){mn.classList.remove("on");jumpTo(i);};mn.appendChild(d);});
+    put(innerWidth*.4,innerHeight*.5);
+    T.el.querySelector(".cd-x").onclick=function(){stop(false);};
+    T.el.querySelector(".cd-pp").onclick=function(){T.paused=!T.paused;this.textContent=T.paused?"▶":"⏸";try{if(window.speechSynthesis){T.paused?speechSynthesis.pause():speechSynthesis.resume();}}catch(e){}};
+    T.el.querySelector(".cd-nx").onclick=function(){jumpTo(T.i+1>=CH.length?T.i:T.i+1);};
+    T.el.querySelector(".cd-pv").onclick=function(){jumpTo(T.i-1);};
+    T.el.querySelector(".cd-sp").onclick=function(){var o=[0.85,1,1.2,1.5];T.speed=o[(o.indexOf(T.speed)+1)%o.length];this.textContent=T.speed+"×";};
+    T.el.querySelector(".cd-cc").onclick=function(){T.cc=!T.cc;this.classList.toggle("off",!T.cc);if(!T.cc)T.el.querySelector(".cd-sub").classList.remove("on");};
+    T.el.querySelector(".cd-ls").onclick=function(){mn.classList.toggle("on");};
+    T.el.querySelector(".cd-prog").onclick=function(e){var r=this.getBoundingClientRect(),f=(e.clientX-r.left)/r.width,t=f*(T.tot||600),ix=0;for(var i=0;i<T.est.length;i++)if(T.est[i]<=t)ix=i;jumpTo(ix);};
+    T.tm=setInterval(tickUI,250);
+    try{closeAll();launch.classList.remove("show");revealDock(false);}catch(e){}
+    requestAnimationFrame(followLoop);
+    run();
+  }
+  function stop(natural){
+    if(!T.on)return;T.on=false;if(TOURMODE){clearInterval(T.tm);T.tok++;try{speechSynthesis.cancel();}catch(e){}if(T.el)T.el.style.opacity="0";setTimeout(tourExit,350);return;}clearInterval(T.tm);T.tok++;
+    try{speechSynthesis.cancel();}catch(e){}T.speaking=false;
+    try{closeAll();}catch(e){}
+    try{if(T.saved){S.wp=T.saved.wp;S.dark=T.saved.dark;S.accent=T.saved.accent;apply();}}catch(e){}
+    try{revealDock(false);}catch(e){}
+    document.body.classList.remove("cd-on");
+    if(T.el){var e=T.el;T.el=null;e.style.transition="opacity .5s";e.style.opacity="0";setTimeout(function(){e.remove();},600);}
+  }
+  return {start:start,begin:begin,card:card,stop:stop,state:T};
+})();
+
+window.COEDTOUR=COEDTOUR;
+
 function renderIcons(){
   var box=$("#icons");box.innerHTML="";
-  var list=[];if(APPS.hn)list.push({n:APPS.hn.t,app:"hn",fn:function(){openApp("hn");}});list.push({n:"Macintosh HD",e:"💽",fn:function(){openApp("files",{path:"/"});}});
-  var dn=node("/Masaüstü");FREEOS.icons().forEach(function(x){list.push(x);});
+  var list=[];if(APPS.hn)list.push({n:APPS.hn.t,app:"hn",fn:function(){openApp("hn");}});list.push({n:"WhatIsCloudOS?",e:"🎬",fn:function(){COEDTOUR.start();}});list.push({n:"Macintosh HD",e:"💽",fn:function(){openApp("files",{path:"/"});}});
+  var dn=node("/Masaüstü");if(TOURMODE){list=list.filter(function(x){return x.n!=="WhatIsCloudOS?";});dn=null;}else FREEOS.icons().forEach(function(x){list.push(x);});
   if(dn)Object.keys(dn.c).forEach(function(k){var d=dn.c[k];list.push({p:"/Masaüstü/"+k,n:k,e:d.type==="d"?"📁":(d.k==="img"?"🖼️":"📄"),fn:function(){if(d.type==="d")openApp("files",{path:"/Masaüstü/"+k});else openFile("/Masaüstü/"+k);}});});
   ["settings","monitor"].forEach(function(id){if(APPS[id])list.push({n:APPS[id].t,app:id,fn:function(){openApp(id);}});});
   /* sınır: simgeler yalnızca kullanılabilir alanda (menü çubuğu altı, dock üstü, widget solu) durur */
@@ -4346,7 +4750,7 @@ if(TR_IDX[S.lang]!==undefined){
   }
   setInterval(mark,400);mark();
 })();
-function enterDesktop(){try{audio();}catch(e){}var f=function(){try{audio();}catch(e){}document.removeEventListener("pointerdown",f,true);};document.addEventListener("pointerdown",f,true);var need=(S.pw||(S.setup&&!S.pwSkip))&&!fast;setTimeout(scaleDockIcons,60);setTimeout(scaleDockIcons,700);if(need){lockScreen();}else{unlock.done=true;setTimeout(function(){notify(T("wT",S.user),T("wB"),6500);},600);}try{FREEOS.randomBsod();}catch(e){}}
+function enterDesktop(){try{audio();}catch(e){}var f=function(){try{audio();}catch(e){}document.removeEventListener("pointerdown",f,true);};document.addEventListener("pointerdown",f,true);var need=(S.pw||(S.setup&&!S.pwSkip))&&!fast;setTimeout(scaleDockIcons,60);setTimeout(scaleDockIcons,700);if(need){lockScreen();}else{unlock.done=true;setTimeout(function(){notify(T("wT",S.user),T("wB"),6500);},600);}if(!TOURMODE){try{FREEOS.randomBsod();}catch(e){}}if(TOURMODE){setTimeout(function(){try{COEDTOUR.card();}catch(e){}},1500);}}
 /* ---- 30 sn açılış, sonra dil + ad kurulumu ---- */
 function langPicker(){
   var d=h("div",{},[h("h4",{text:T("langH").toUpperCase()})]),o=h("div",{class:"opts"});
@@ -4507,7 +4911,7 @@ var GLW=(function(){
   function start(nm){if(!init(nm))return false;var d=document.getElementById("desk");if(d&&!cv.parentNode)d.insertBefore(cv,d.firstChild);if(!raf){t0=performance.now();raf=requestAnimationFrame(frame);}return true;}
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;if(cv&&cv.parentNode)cv.remove();}
   return {
-    sync:function(){var nm=name();if(typeof FREEOS!=="undefined"&&FREEOS&&FREEOS.wp&&FREEOS.wp()){stop();return;}if(nm&&BODY[nm]){if(!start(nm)){S.wp=0;try{document.body.style.background=WPS[0][1];saveS();}catch(e){}}}else stop();},
+    sync:function(){var nm=name();if(typeof FREEOS!=="undefined"&&FREEOS&&FREEOS.wp&&FREEOS.wp()){stop();return;}if(nm&&BODY[nm]){if(!start(nm)){try{document.body.style.background=WPS[S.wp][1].replace(/radial-gradient\(at /g,"radial-gradient(ellipse at ");}catch(e){}}}else stop();},
     live:function(){return !!name();},
     info:function(){if(!gl){var c=document.createElement("canvas"),g=null;try{g=c.getContext("webgl");}catch(e){}if(g){var d=g.getExtension("WEBGL_debug_renderer_info");return d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):g.getParameter(g.VERSION);}return "";}return info;}
   };
@@ -4553,7 +4957,7 @@ function runSetup(){
     else{var p1=$("#sp1").value,p2=$("#sp2").value,er=sb._er;
       if(p1.length<4){er.textContent=T("pwShort");return;}if(p1!==p2){er.textContent=T("pwMis");return;}if(!PW.okLen(p1)){er.textContent=T("pwLong");return;}
       go.disabled=true;S.user=tmpName;S.lang=tmpLang;S.setup=true;
-      PW.set(p1).then(function(){saveS();sfx("ding");su.classList.remove("show");try{sessionStorage.setItem("cloudos.fast","1");}catch(e){}location.reload();});}
+      PW.set(p1).then(function(){saveS();sfx("ding");try{document.documentElement.classList.add("pre");}catch(e){}try{sessionStorage.setItem("cloudos.fast","1");}catch(e){}location.reload();});}
   };
   su.classList.add("show");stepLang();
 }
@@ -4567,7 +4971,7 @@ var BOOT_MS=fast?900:(BOOT_LONG?13000:4500);
   var bt=$("#bt"),msgs=I18N.en.boot,k=0;
   function m(){bt.classList.add("sw");setTimeout(function(){bt.textContent=msgs[Math.min(k,msgs.length-1)];k++;bt.classList.remove("sw");},k?300:0);}
   m();var mi=setInterval(m,BOOT_MS/msgs.length);
-  setTimeout(function(){clearInterval(mi);$("#boot").classList.add("hide");if(!S.setup)runSetup();else enterDesktop();},BOOT_MS);
+  setTimeout(function(){clearInterval(mi);if(!S.setup){runSetup();}else{enterDesktop();}document.documentElement.classList.remove("pre");$("#boot").classList.add("hide");},BOOT_MS);
 })();
 })();
 </script>
