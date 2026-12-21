@@ -752,12 +752,12 @@ var I18N={
  fr:{cont:"Continuer",nameQ:"Comment vous appelez-vous ?",nameS:"CloudOS vous accueillera avec ce nom.",namePh:"Votre nom",done:"Commencer",lockHint:"Cliquez ou appuyez sur Entrée pour vous connecter",wT:"Bienvenue, {n} 👋",wB:"CloudOS 27 est prêt. Ctrl + Espace pour Spotlight.",langQ:"Choisissez votre langue",langH:"Langue",boot:["Démarrage de CloudOS…","Chargement du système…","Préparation du bureau…"]}
 };
 var APPN={
- en:["Preview","Emulator","DOS Emulator","Files","Text Editor","Notes","Calculator","Calendar","Clock","Weather","Terminal","Piano","Drawing Studio","Design Studio","Snake","Activity Monitor","System Settings","About CloudOS","Reminders","Photos","Camera","Music","Minesweeper","GTA San Andreas","Neighbor!"],
- es:["Vista previa","Emulador","Emulador DOS","Archivos","Editor de texto","Notas","Calculadora","Calendario","Reloj","El tiempo","Terminal","Piano","Estudio de dibujo","Estudio de diseño","Serpiente","Monitor del sistema","Ajustes del sistema","Acerca de CloudOS","Recordatorios","Fotos","Cámara","Música","Buscaminas","GTA San Andreas","Neighbor!"],
- de:["Vorschau","Emulator","DOS-Emulator","Dateien","Texteditor","Notizen","Rechner","Kalender","Uhr","Wetter","Terminal","Klavier","Zeichenstudio","Designstudio","Snake","Aktivitätsanzeige","Systemeinstellungen","Über CloudOS","Erinnerungen","Fotos","Kamera","Musik","Minesweeper","GTA San Andreas","Neighbor!"],
- fr:["Aperçu","Émulateur","Émulateur DOS","Fichiers","Éditeur de texte","Notes","Calculette","Calendrier","Horloge","Météo","Terminal","Piano","Studio de dessin","Studio de design","Snake","Moniteur d'activité","Réglages Système","À propos de CloudOS","Rappels","Photos","Appareil photo","Musique","Démineur","GTA San Andreas","Neighbor!"]
+ en:["Preview","Emulator","DOS Emulator","Files","Text Editor","Notes","Calculator","Calendar","Clock","Weather","Terminal","Piano","Drawing Studio","Design Studio","Snake","Activity Monitor","System Settings","About CloudOS","Reminders","Photos","Camera","Music","Minesweeper","Neighbor!"],
+ es:["Vista previa","Emulador","Emulador DOS","Archivos","Editor de texto","Notas","Calculadora","Calendario","Reloj","El tiempo","Terminal","Piano","Estudio de dibujo","Estudio de diseño","Serpiente","Monitor del sistema","Ajustes del sistema","Acerca de CloudOS","Recordatorios","Fotos","Cámara","Música","Buscaminas","Neighbor!"],
+ de:["Vorschau","Emulator","DOS-Emulator","Dateien","Texteditor","Notizen","Rechner","Kalender","Uhr","Wetter","Terminal","Klavier","Zeichenstudio","Designstudio","Snake","Aktivitätsanzeige","Systemeinstellungen","Über CloudOS","Erinnerungen","Fotos","Kamera","Musik","Minesweeper","Neighbor!"],
+ fr:["Aperçu","Émulateur","Émulateur DOS","Fichiers","Éditeur de texte","Notes","Calculette","Calendrier","Horloge","Météo","Terminal","Piano","Studio de dessin","Studio de design","Snake","Moniteur d'activité","Réglages Système","À propos de CloudOS","Rappels","Photos","Appareil photo","Musique","Démineur","Neighbor!"]
 };
-var APPID=["viewer","emu","dos","files","edit","notes","calc","calendar","clock","weather","term","piano","paint","design","snake","monitor","settings","about","reminders","photos","camera","music","mines","gta","hn"];
+var APPID=["viewer","emu","dos","files","edit","notes","calc","calendar","clock","weather","term","piano","paint","design","snake","monitor","settings","about","reminders","photos","camera","music","mines","hn"];
 if(!I18N[S.lang])S.lang="en";if(!S.v27){S.v27=1;S.wp=0;try{saveS();}catch(e){}}
 function T(k,n){var v=(I18N[S.lang]||I18N.tr)[k];if(v===undefined)v=I18N.tr[k];return typeof v==="string"?v.replace("{n}",n||""):v;}
 function LOC(){for(var i=0;i<LANGS.length;i++)if(LANGS[i][0]===S.lang)return LANGS[i][3];return LOC();}
@@ -915,7 +915,7 @@ function app(id,t,i,c,w,hh,opt,r){APPS[id]=Object.assign({id:id,t:t,i:i,c:c,w:w,
 
 /* ---------- Simgeler: Lucide (ISC lisansı, github.com/lucide-icons/lucide) ---------- */
 var LU='fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
-var ICONS={"gta5": "<path d=\"M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16\" /><rect x=\"3\" y=\"16\" width=\"18\" height=\"4\" rx=\"1.5\" /><circle cx=\"7.5\" cy=\"18\" r=\".8\" /><circle cx=\"16.5\" cy=\"18\" r=\".8\" />", "siri": "<path d=\"M4 12v0M8 8v8M12 4v16M16 8v8M20 12v0\" />", "ppsspp": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"10\" rx=\"3\" /><path d=\"M6 10v4M4 12h4\" /><circle cx=\"17\" cy=\"11\" r=\".6\" /><circle cx=\"19\" cy=\"13\" r=\".6\" /><rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\" rx=\"1\" />", "ai": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\" /><path d=\"M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z\" />", "macos": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\" /><path d=\"M2 20h20\" /><path d=\"M9 20l1-4h4l1 4\" />", "imac": "<rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\" /><rect x=\"7\" y=\"5\" width=\"10\" height=\"8\" rx=\"1\" /><path d=\"M8 18h8\" />", "hn": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "gta": "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\" /><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\" /><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\" /><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\" /><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z\" />", "dos": "<line x1=\"22\" x2=\"2\" y1=\"12\" y2=\"12\" /><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" /><line x1=\"6\" x2=\"6.01\" y1=\"16\" y2=\"16\" /><line x1=\"10\" x2=\"10.01\" y1=\"16\" y2=\"16\" />", "emu": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />", "viewer": "<polygon points=\"6 3 20 12 6 21 6 3\" />", "files": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" />", "edit": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "notes": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" /> <path d=\"M2 6h4\" /> <path d=\"M2 10h4\" /> <path d=\"M2 14h4\" /> <path d=\"M2 18h4\" /> <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />", "calc": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "browser": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "weather": "<path d=\"M12 2v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"M20 12h2\" /> <path d=\"m19.07 4.93-1.41 1.41\" /> <path d=\"M15.947 12.65a4 4 0 0 0-5.925-4.128\" /> <path d=\"M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z\" />", "term": "<path d=\"M12 19h8\" /> <path d=\"m4 17 6-6-6-6\" />", "piano": "<path d=\"M10 13v4\" /> <path d=\"M14 13v4\" /> <path d=\"M18 13v4\" /> <path d=\"M2 13h20\" /> <path d=\"M22 11.5A3.5 3.5 0 0018.5 8a3.52 3.52 0 01-3.173-2A7 7 0 002 9v10a2 2 0 002 2h16a2 2 0 002-2z\" /> <path d=\"M6 13v4\" />", "paint": "<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" /> <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "design": "<path d=\"m18 13-.654-4.736a4 4 0 00-2.756-3.266l-9.163-2.9a2 2 0 00-2.017.493l-.82.819a2 2 0 00-.492 2.017l2.9 9.163a4 4 0 003.266 2.756L13 18\" /> <path d=\"M18.648 12.352a1.205 1.205 0 011.704 0l1.296 1.296a1.205 1.205 0 010 1.704l-6.296 6.296a1.205 1.205 0 01-1.704 0l-1.296-1.296a1.205 1.205 0 010-1.704z\" /> <path d=\"m3 3 6.586 6.586\" /> <circle cx=\"11\" cy=\"11\" r=\"2\" />", "snake": "<path d=\"m19 12-1.5 3\" /> <path d=\"M19.63 18.81 22 20\" /> <path d=\"M6.47 8.23a1.68 1.68 0 0 1 2.44 1.93l-.64 2.08a6.76 6.76 0 0 0 10.16 7.67l.42-.27a1 1 0 1 0-2.73-4.21l-.42.27a1.76 1.76 0 0 1-2.63-1.99l.64-2.08A6.66 6.66 0 0 0 3.94 3.9l-.7.4a1 1 0 1 0 2.55 4.34z\" />", "g2048": "<path d=\"M12 3v18\" /> <path d=\"M3 12h18\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />", "monitor": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "about": "<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\" />", "reminders": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "photos": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "camera": "<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /> <circle cx=\"12\" cy=\"13\" r=\"3\" />", "music": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\" />", "mines": "<circle cx=\"11\" cy=\"13\" r=\"9\" /> <path d=\"M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95\" /> <path d=\"m22 2-1.5 1.5\" />", "launch": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />"};
+var ICONS={"gta5": "<path d=\"M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16\" /><rect x=\"3\" y=\"16\" width=\"18\" height=\"4\" rx=\"1.5\" /><circle cx=\"7.5\" cy=\"18\" r=\".8\" /><circle cx=\"16.5\" cy=\"18\" r=\".8\" />", "siri": "<path d=\"M4 12v0M8 8v8M12 4v16M16 8v8M20 12v0\" />", "ppsspp": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"10\" rx=\"3\" /><path d=\"M6 10v4M4 12h4\" /><circle cx=\"17\" cy=\"11\" r=\".6\" /><circle cx=\"19\" cy=\"13\" r=\".6\" /><rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\" rx=\"1\" />", "ai": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\" /><path d=\"M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z\" />", "macos": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\" /><path d=\"M2 20h20\" /><path d=\"M9 20l1-4h4l1 4\" />", "imac": "<rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\" /><rect x=\"7\" y=\"5\" width=\"10\" height=\"8\" rx=\"1\" /><path d=\"M8 18h8\" />", "hn": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "dos": "<line x1=\"22\" x2=\"2\" y1=\"12\" y2=\"12\" /><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" /><line x1=\"6\" x2=\"6.01\" y1=\"16\" y2=\"16\" /><line x1=\"10\" x2=\"10.01\" y1=\"16\" y2=\"16\" />", "emu": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />", "viewer": "<polygon points=\"6 3 20 12 6 21 6 3\" />", "files": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" />", "edit": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "notes": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" /> <path d=\"M2 6h4\" /> <path d=\"M2 10h4\" /> <path d=\"M2 14h4\" /> <path d=\"M2 18h4\" /> <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />", "calc": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "browser": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "weather": "<path d=\"M12 2v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"M20 12h2\" /> <path d=\"m19.07 4.93-1.41 1.41\" /> <path d=\"M15.947 12.65a4 4 0 0 0-5.925-4.128\" /> <path d=\"M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z\" />", "term": "<path d=\"M12 19h8\" /> <path d=\"m4 17 6-6-6-6\" />", "piano": "<path d=\"M10 13v4\" /> <path d=\"M14 13v4\" /> <path d=\"M18 13v4\" /> <path d=\"M2 13h20\" /> <path d=\"M22 11.5A3.5 3.5 0 0018.5 8a3.52 3.52 0 01-3.173-2A7 7 0 002 9v10a2 2 0 002 2h16a2 2 0 002-2z\" /> <path d=\"M6 13v4\" />", "paint": "<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" /> <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "design": "<path d=\"m18 13-.654-4.736a4 4 0 00-2.756-3.266l-9.163-2.9a2 2 0 00-2.017.493l-.82.819a2 2 0 00-.492 2.017l2.9 9.163a4 4 0 003.266 2.756L13 18\" /> <path d=\"M18.648 12.352a1.205 1.205 0 011.704 0l1.296 1.296a1.205 1.205 0 010 1.704l-6.296 6.296a1.205 1.205 0 01-1.704 0l-1.296-1.296a1.205 1.205 0 010-1.704z\" /> <path d=\"m3 3 6.586 6.586\" /> <circle cx=\"11\" cy=\"11\" r=\"2\" />", "snake": "<path d=\"m19 12-1.5 3\" /> <path d=\"M19.63 18.81 22 20\" /> <path d=\"M6.47 8.23a1.68 1.68 0 0 1 2.44 1.93l-.64 2.08a6.76 6.76 0 0 0 10.16 7.67l.42-.27a1 1 0 1 0-2.73-4.21l-.42.27a1.76 1.76 0 0 1-2.63-1.99l.64-2.08A6.66 6.66 0 0 0 3.94 3.9l-.7.4a1 1 0 1 0 2.55 4.34z\" />", "g2048": "<path d=\"M12 3v18\" /> <path d=\"M3 12h18\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />", "monitor": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "about": "<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\" />", "reminders": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "photos": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "camera": "<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /> <circle cx=\"12\" cy=\"13\" r=\"3\" />", "music": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\" />", "mines": "<circle cx=\"11\" cy=\"13\" r=\"9\" /> <path d=\"M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95\" /> <path d=\"m22 2-1.5 1.5\" />", "launch": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />"};
 var TRAYP={"wifi": "<path d=\"M12 20h.01\" /> <path d=\"M2 8.82a15 15 0 0 1 20 0\" /> <path d=\"M5 12.859a10 10 0 0 1 14 0\" /> <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" />", "off": "<path d=\"M12 20h.01\" /> <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" /> <path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\" /> <path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\" /> <path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\" /> <path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\" /> <path d=\"m2 2 20 20\" />", "grid": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M9 21V9\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "sliders": "<path d=\"M10 5H3\" /> <path d=\"M12 19H3\" /> <path d=\"M14 3v4\" /> <path d=\"M16 17v4\" /> <path d=\"M21 12h-9\" /> <path d=\"M21 19h-5\" /> <path d=\"M21 5h-7\" /> <path d=\"M8 10v4\" /> <path d=\"M8 12H3\" />", "bat": "<path d=\"M10 10v4\" /> <path d=\"M14 10v4\" /> <path d=\"M22 14v-4\" /> <path d=\"M6 10v4\" /> <rect x=\"2\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\" />", "bolt": "<path d=\"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z\" />"};
 var CLOUDINNER="<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\" />";
 function cloudSvg(sz,col){return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="'+(col||"#fff")+'" stroke="'+(col||"#fff")+'" stroke-width="1.2" stroke-linejoin="round">'+CLOUDINNER+'</svg>';}
@@ -967,6 +967,12 @@ function openApp(id,opts){
   dragWin(w,bar);resizeWin(w,rs);
   if(id!=="about")el.classList.add("max","full");
   try{A.r(body,w,w.opts);}catch(err){body.textContent="Uygulama hatası: "+err.message;}
+  try{(function(){var dW=A.w,dH=A.h-bar.offsetHeight-2,last=1;
+    function fitz(){var z=1;
+      if(!document.documentElement.classList.contains("ph")&&!el.classList.contains("min")&&el.clientWidth>0&&!body.querySelector("canvas,iframe,video,embed,object")){
+        var bh=el.clientHeight-bar.offsetHeight;z=Math.min(1,el.clientWidth/dW,bh/dH);z=z>=.97?1:Math.max(.35,Math.round(z*50)/50);}
+      if(z!==last){last=z;body.style.zoom=z===1?"":String(z);}}
+    if(window.ResizeObserver){new ResizeObserver(fitz).observe(el);}setTimeout(fitz,0);setTimeout(fitz,400);})();}catch(e){}
   focusWin(w);refreshDock();sfx("open");
   var db=$("#d-"+id);if(db&&wins.filter(function(x){return x.app===id;}).length===1){db.classList.add("bounce");setTimeout(function(){db.classList.remove("bounce");},1100);}
   return w;
@@ -1025,7 +1031,7 @@ function resizeWin(w,rs){
 }
 
 /* ---------- dock / görev çubuğu ---------- */
-var PIN=["files","browser","store","gta","gta5","hn","siri","camera","notes","edit","calendar","reminders","clock","weather","photos","music","piano","paint","design","calc","snake","g2048","mines","emu","dos","monitor","term","settings"];
+var PIN=["files","browser","store","gta5","hn","siri","camera","notes","edit","calendar","reminders","clock","weather","photos","music","piano","paint","design","calc","snake","g2048","mines","emu","dos","monitor","term","settings"];
 var dock=$("#dock"),launch=$("#launch"),tip=$("#tip");
 function trayEl(kind){
   var t=h("div",{class:"tray"});
@@ -1052,7 +1058,7 @@ function buildDock(){
   dock.append(trayEl("win"));
   scaleDockIcons();
 }
-var DOCKSET=["files","browser","store","ai","siri","gta","notes","calendar","reminders","weather","photos","music","paint","design","calc","term","settings"];
+var DOCKSET=["files","browser","store","ai","siri","notes","calendar","reminders","weather","photos","music","paint","design","calc","term","settings"];
 function dockList(){var u=sget("cloudos2.dock",null);if(Array.isArray(u))return u.filter(function(id){return APPS[id]&&!APPS[id].hid;});return PIN.filter(function(id){return DOCKSET.indexOf(id)>-1&&APPS[id]&&!APPS[id].hid;});}
 function scaleDockIcons(){
   var win=S.theme==="win",sh=innerHeight<520,ics=$$("#dock .di .ic"),dis=$$("#dock .di");
@@ -1784,7 +1790,7 @@ app("edit","Metin Düzenleyici","✏️","#ffd60a,#ff9f0a",540,400,{multi:true},
   var p=o.path,n=p?node(p):null;
   win.setTitle(p?p.split("/").pop():"Adsız");
   if(n&&n.k==="img"){b.append(h("div",{class:"edl",style:"background:var(--card)"},[h("img",{src:n.t})]));return;}
-  var ta=h("textarea",{class:"tx",placeholder:"Yazmaya başla…"});ta.value=n?n.t:"";
+  var ta=h("textarea",{class:"tx",placeholder:"Yazmaya başla…"});ta.value=n?((TR_IDX[S.lang]!==undefined&&TRD[n.t])?TRD[n.t][TR_IDX[S.lang]]:n.t):"";
   var st=h("span",{class:"path",text:p||"Kaydedilmedi"});
   function save(){if(!p){var nm=uniq("/Belgeler",trStr("Adsız.txt"));p="/Belgeler/"+nm;}fwrite(p,ta.value);st.textContent="Kaydedildi: "+p;win.setTitle(p.split("/").pop());}
   ta.addEventListener("keydown",function(e){e.stopPropagation();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();}});
@@ -4827,16 +4833,6 @@ app("siri","Siri","🎙️","#a855f7,#06b6d4",420,560,{},function(b,win){
 });
 if(PIN.indexOf("siri")<0)PIN.splice(3,0,"siri");
 
-app("gta","GTA San Andreas","🕹️","#f59e0b,#b45309",1040,660,{},function(b,win){
-  b.style.padding="0";b.style.background="#000";b.style.position="relative";b.style.overflow="hidden";
-  var fr=h("iframe",{src:"https://bigpicture.playtab.fun/play/gta-san-andreas-enhanced?bp=1",sandbox:"allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-presentation",allow:"fullscreen; autoplay; gamepad; clipboard-write; keyboard-map; pointer-lock",allowfullscreen:"true",referrerpolicy:"no-referrer",style:"position:absolute;inset:0 0 26px 0;width:100%;height:calc(100% - 26px);border:0;background:#000"});
-  var bar=h("div",{style:"position:absolute;left:0;right:0;bottom:0;height:26px;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 10px;background:#0b0b0b;color:#fff;font:12px system-ui"},[
-    h("span",{style:"margin-right:auto;opacity:.55",text:"GTA San Andreas · 🛡 "+XL("Pop-ups blocked","Açılır pencereler engelli")}),
-    h("button",{class:"btn",style:"padding:1px 9px;font-size:11px",text:XL("↗ Open in a tab","↗ Sekmede aç"),onclick:function(){try{window.open("https://bigpicture.playtab.fun/play/gta-san-andreas-enhanced?bp=1","_blank","noopener");}catch(e){}}}),
-    h("button",{class:"btn",style:"padding:1px 9px;font-size:11px",text:XL("⛶ Full screen","⛶ Tam ekran"),onclick:function(){try{fr.requestFullscreen();}catch(e){}}}),
-    h("button",{class:"btn",style:"padding:1px 9px;font-size:11px",text:XL("↻ Reload","↻ Yenile"),onclick:function(){var u=fr.src;fr.src="about:blank";setTimeout(function(){fr.src=u;},60);}})]);
-  b.append(fr,bar);deskScale(b,fr,26,1600,900);
-});
 
 /* GTA V (sadece PC): üçüncü taraf sitesi iframe içinde açılır, adres gösterilmez. Telefon/tablet (dokunmatik) cihazlarda ASLA açılmaz. */
 function phoneLike(){try{return (matchMedia("(pointer:coarse)").matches&&matchMedia("(hover:none)").matches)||/Android|iPhone|iPad|iPod|Mobi|Tablet/i.test(navigator.userAgent)||(/Mac/i.test(navigator.platform||"")&&navigator.maxTouchPoints>1);}catch(e){return false;}}
@@ -4849,6 +4845,17 @@ app("playtab","PlayTab","🎮","#7c3aed,#2563eb",1100,680,{},function(b,win){
     h("button",{class:"btn",style:"padding:1px 9px;font-size:11px",text:XL("⛶ Full screen","⛶ Tam ekran"),onclick:function(){try{fr.requestFullscreen();}catch(e){}}}),
     h("button",{class:"btn",style:"padding:1px 9px;font-size:11px",text:XL("↻ Reload","↻ Yenile"),onclick:function(){var u=fr.src;fr.src="about:blank";setTimeout(function(){fr.src=u;},60);}})]);
   b.append(fr,bar);deskScale(b,fr,26,1600,900);
+});
+app("doszone","DOS Zone","💾","#0f766e,#0ea5e9",1100,680,{},function(b,win){
+  b.style.padding="0";b.style.background="#000";b.style.position="relative";b.style.overflow="hidden";
+  var U="https://dos.zone/";
+  var fr=h("iframe",{src:U,sandbox:"allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-presentation",allow:"fullscreen; autoplay; gamepad; clipboard-write; pointer-lock",allowfullscreen:"true",referrerpolicy:"no-referrer",style:"position:absolute;left:0;top:0;width:100%;height:calc(100% - 26px);border:0;background:#000"});
+  var bar=h("div",{style:"position:absolute;left:0;right:0;bottom:0;height:26px;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 10px;background:#0b0b0b;color:#fff;font:12px system-ui"},[
+    h("span",{style:"margin-right:auto;opacity:.6",text:"DOS Zone · 🛡 "+XL("Pop-ups and redirects blocked","Açılır pencere ve yönlendirmeler engelli")}),
+    h("button",{class:"btn",style:"padding:1px 9px;font-size:11px",text:XL("⛶ Full screen","⛶ Tam ekran"),onclick:function(){try{fr.requestFullscreen();}catch(e){}}}),
+    h("button",{class:"btn",style:"padding:1px 9px;font-size:11px",text:XL("Open in tab","Sekmede aç"),onclick:function(){window.open(U,"_blank","noopener");}}),
+    h("button",{class:"btn",style:"padding:1px 9px;font-size:11px",text:XL("↻ Reload","↻ Yenile"),onclick:function(){fr.src="about:blank";setTimeout(function(){fr.src=U;},60);}})]);
+  b.append(fr,bar);
 });
 app("gta5","GTA V","🚗","#34c759,#0a4d2b",1040,660,{},function(b,win){
   b.style.padding="0";b.style.background="#000";b.style.position="relative";b.style.overflow="hidden";
@@ -5084,7 +5091,7 @@ var XLI={es:0,de:1,fr:2};
 function XL(en,tr){if(S.lang==="tr")return tr;var t=XT[en];if(t){var i=XLI[S.lang];if(i!=null&&t[i])return t[i];}return en;}
 var SGCAT=[["all",XL("All","Tümü")],["game",XL("Games","Oyunlar")],["tool",XL("Tools","Araçlar")],["calc",XL("Calculators","Hesaplayıcılar")],["music",XL("Music","Müzik")],["learn",XL("Learn","Öğren")],["life",XL("Lifestyle","Yaşam")],["site",XL("Sites","Siteler")],["pub",XL("Community","Topluluk")],["publish",XL("Publish","Yayınla")],["mine",XL("Installed","Yüklenenler")],["sys",XL("System apps","Sistem uygulamaları")]];
 SGAMES.forEach(function(a){if(a.cat==="app")a.cat="tool";});
-var SYS_REMOVABLE=["calc","calendar","clock","weather","notes","reminders","photos","camera","music","piano","paint","design","snake","g2048","mines","emu","dos","ai","gta","gta5","hn","ppsspp","macos"];
+var SYS_REMOVABLE=["calc","calendar","clock","weather","notes","reminders","photos","camera","music","piano","paint","design","snake","g2048","mines","emu","dos","ai","gta5","hn","ppsspp","macos"];
 var SYS_LOCK=["files","settings","store","term","browser","monitor","siri","edit","viewer","about"];
 function sysRemoved(){return sget("cloudos2.removed",[])||[];}
 function sysApply(){sysRemoved().forEach(function(id){if(APPS[id]&&SYS_REMOVABLE.indexOf(id)>-1){APPS[id].hid=true;APPS[id].rm=true;}});}
@@ -5120,7 +5127,7 @@ app("store","App Store",'🛍️',"#2dc8fe,#0a62f5",960,640,{},function(b,win){
     var ic=h("div",{style:"width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:30px;flex:none;background:linear-gradient(160deg,"+c[0]+","+c[1]+")",text:a.i});
     var el=h("div",{style:"display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--card);content-visibility:auto;contain-intrinsic-size:80px"},[ic,
       h("div",{style:"flex:1;min-width:0"},[h("b",{text:a.t,style:"display:block"}),h("div",{style:"font-size:12px;opacity:.7;line-height:1.3",text:a.d})]),btn]);
-    if(a.cat==="pub"){var pr=pubList().filter(function(p){return "pub_"+p.id===a.id;})[0];if(pr&&pr.author===S.user)el.append(h("button",{class:"btn",style:"padding:2px 7px;font-size:11px",title:XL("Delete my game","Oyunumu sil"),text:"🗑",onclick:function(){if(!confirm(XL("Delete your published game?","Yayınladığın oyun silinsin mi?")))return;sset(PUBK,pubList().filter(function(p){return p!==pr&&p.id!==pr.id;}));sgUninstall(a.id);var k=SGAMES.findIndex(function(x){return x.id===a.id;});if(k>-1)SGAMES.splice(k,1);delete APPS[a.id];dr();}}));}
+    if(a.cat==="pub"){var pr=pubList().filter(function(p){return "pub_"+p.id===a.id;})[0];if(pr&&pr.author===S.user)el.append(pr.online?h("span",{style:"font-size:11px",title:XL("Online","Çevrimiçi"),text:"🌐"}):h("button",{class:"btn",style:"padding:2px 7px;font-size:11px",title:XL("Upload online (only on this device now)","Çevrimiçi yükle (şu an sadece bu cihazda)"),text:"⬆",onclick:function(){if(!ghGet()){try{ISL.toast("GitHub",XL("Connect GitHub first (Online community).","Önce GitHub'ı bağla (Çevrimiçi topluluk)."),4200);}catch(e){}return;}pubGoOnline(pr.id).then(function(){dr();}).catch(function(){});}}));if(pr&&pr.author===S.user)el.append(h("button",{class:"btn",style:"padding:2px 7px;font-size:11px",title:XL("Delete my game","Oyunumu sil"),text:"🗑",onclick:function(){if(!confirm(XL("Delete your published game?","Yayınladığın oyun silinsin mi?")))return;sset(PUBK,pubList().filter(function(p){return p!==pr&&p.id!==pr.id;}));sgUninstall(a.id);var k=SGAMES.findIndex(function(x){return x.id===a.id;});if(k>-1)SGAMES.splice(k,1);delete APPS[a.id];dr();}}));}
     if(has&&mode==="inst"){el.append(h("button",{class:"btn",style:"padding:2px 7px;font-size:11px",title:XL("Remove","Sil"),text:"✕",onclick:function(){sgUninstall(a.id);dr();}}));}
     return el;
   }
@@ -6034,6 +6041,16 @@ function pubRegister(p){
   });
 }
 pubList().forEach(function(p){pubRegister(p);});
+function ghBox(redraw){
+  var g=ghGet(),bx=h("div",{style:"padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.14);display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.45"});
+  if(g){bx.append(h("div",{text:"✅ GitHub: "+g.login+" — "+XL("your game will be uploaded online so everyone can download it.","oyunun çevrimiçi yüklenecek, herkes indirebilecek.")}));return bx;}
+  bx.append(h("div",{style:"font-weight:700;color:#ff9f0a",text:"⚠ "+XL("GitHub is not connected: your game would stay on THIS device only. Other accounts/devices will not see it.","GitHub bağlı değil: oyunun SADECE bu cihazda kalır. Başka hesap/cihazlar göremez.")}));
+  var tk=h("input",{class:"inp",type:"password",placeholder:XL("GitHub token (permission: public_repo)","GitHub token (izin: public_repo)"),style:"padding:7px 10px;border-radius:10px"});tk.addEventListener("keydown",function(e){e.stopPropagation();});
+  var msg=h("div",{style:"min-height:15px;color:#ff6b6b"});
+  bx.append(tk,h("button",{class:"btn",style:"padding:7px",text:XL("Connect GitHub","GitHub'ı bağla"),onclick:function(){var v=tk.value.trim();if(!v)return;msg.textContent="…";ghConnect(v).then(function(){redraw();}).catch(function(e){msg.textContent=e.message;});}}),msg,
+    h("div",{style:"opacity:.65;font-size:11.5px",text:XL("github.com → Settings → Developer settings → Personal access tokens (classic) → tick only “public_repo”.","github.com → Settings → Developer settings → Personal access tokens (classic) → sadece “public_repo” işaretle.")}));
+  return bx;
+}
 function pubForm(list,done){
   list.innerHTML="";
   var st="padding:8px 10px;border-radius:10px";
@@ -6044,16 +6061,18 @@ function pubForm(list,done){
   code.addEventListener("keydown",function(x){x.stopPropagation();});
   file.onchange=function(){var f=file.files[0];if(!f)return;if(f.size>PUBMAX){res.textContent=XL("This file is larger than 100 MB.","Bu dosya 100 MB'tan büyük.");return;}var r=new FileReader();r.onload=function(){var tx=String(r.result);if(tx.length>1500000){bigCode=tx;code.value="";code.placeholder=XL("Loaded: "+f.name+" ("+(f.size/1048576).toFixed(1)+" MB)","Yüklendi: "+f.name+" ("+(f.size/1048576).toFixed(1)+" MB)");}else{bigCode="";code.value=tx;}if(!t.value)t.value=f.name.replace(/\.html?$/i,"");};r.readAsText(f);};
   var bigCode="";function rec(){return {id:"u"+Date.now().toString(36),t:t.value.trim(),i:Array.from(em.value||"🎮")[0]||"🎮",d:d.value.trim()||XL("Community game","Topluluk oyunu"),author:au.value.trim()||S.user,lic:lic.value,src:src.value.trim(),code:code.value||bigCode,cat:"pub",c:"hsl("+(Math.floor(Math.random()*360))+",70%,50%),hsl("+(Math.floor(Math.random()*360))+",70%,40%)"};}
+  var stat=h("div",{style:"font-size:13px;line-height:1.5;font-weight:600;word-break:break-all"});
   var pubBtn=h("button",{class:"btn pri",style:"padding:10px;display:none",text:XL("Publish to the store","Mağazada yayınla")});
   var chk=h("button",{class:"btn",style:"padding:10px",text:XL("🔍 Run copyright check","🔍 Telif denetimini çalıştır"),onclick:function(){
     var r=rec(),o=copyCheck(r);res.innerHTML="";o.items.forEach(function(x){res.append(h("div",{text:x[0]+" "+x[1]}));});
     res.append(h("div",{style:"margin-top:6px;font-weight:700",text:o.block?XL("Result: NOT approved. Fix the ⛔ items.","Sonuç: ONAYLANMADI. ⛔ maddeleri düzelt."):XL("Result: approved.","Sonuç: onaylandı.")}));
-    pubBtn.style.display=o.block?"none":"block";pubBtn.onclick=function(){var r2=rec();var o2=copyCheck(r2);if(o2.block)return;pubBtn.disabled=true;pubSave(r2,done).catch(function(e){pubBtn.disabled=false;try{ISL.toast("App Store",e.message,4200);}catch(x){}});};}});
+    pubBtn.style.display=o.block?"none":"block";pubBtn.onclick=function(){var r2=rec();var o2=copyCheck(r2);if(o2.block)return;pubBtn.disabled=true;pubSave(r2,done,function(m,ok){stat.textContent=m;stat.style.color=ok===true?"#30d158":ok===false?"#ff9f0a":"inherit";}).catch(function(e){pubBtn.disabled=false;try{ISL.toast("App Store",e.message,4200);}catch(x){}});};}});
   list.append(h("div",{style:"grid-column:1/-1;display:flex;flex-direction:column;gap:8px;max-width:640px"},[
     h("b",{style:"font-size:16px",text:XL("Publish a game","Oyun yayınla")}),
-    h("div",{style:"font-size:12.5px;opacity:.75;line-height:1.5",text:XL("Rule: no stolen or unlicensed work. Your game is checked automatically (protected brand names, copyright notices, copies of other apps, hidden code) before it goes live. It runs in a locked sandbox with no network. Published games are saved on this device and travel with your CloudOS account code.","Kural: çalıntı veya lisanssız eser yok. Oyunun yayına girmeden önce otomatik denetlenir (korumalı marka adları, telif notları, başka uygulamaların kopyası, gizli kod). Ağsız, kilitli bir kum havuzunda çalışır. Yayınlanan oyunlar bu cihazda saklanır ve CloudOS hesap koduyla taşınır.")}),
+    h("div",{style:"font-size:12.5px;opacity:.75;line-height:1.5",text:XL("Rule: no stolen or unlicensed work. Your game is checked automatically (protected brand names, copyright notices, copies of other apps, hidden code) before it goes live. It runs in a locked sandbox with no network. Published games are saved on this device and travel with your CloudOS account code.","Kural: çalıntı veya lisanssız eser yok. Oyunun yayına girmeden önce otomatik denetlenir (korumalı marka adları, telif notları, başka uygulamaların kopyası, gizli kod). Ağsız, kilitli bir kum havuzunda çalışır. Yayınlanan oyunlar bu cihazda saklanır; GitHub bağlıysa herkesin indirebilmesi için çevrimiçi de yüklenir.")}),
+    ghBox(function(){pubForm(list,done);}),
     h("div",{style:"display:grid;grid-template-columns:64px 1fr;gap:8px"},[em,t]),
-    d,au,h("label",{style:"font-size:12px;opacity:.75",text:XL("License","Lisans")}),lic,src,file,code,h("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},[chk,pubBtn]),res]));
+    d,au,h("label",{style:"font-size:12px;opacity:.75",text:XL("License","Lisans")}),lic,src,file,code,h("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},[chk,pubBtn]),stat,res]));
 }
 
 /* ===== Dock / masaüstü özelleştirme, benzersiz ikonlar, Launchpad menüsü ===== */
@@ -6170,8 +6189,21 @@ function pubCode(p){
   });
 }
 function b64utf8(str){var b=new TextEncoder().encode(str),o="",i,C=0x8000;for(i=0;i<b.length;i+=C)o+=String.fromCharCode.apply(null,b.subarray(i,i+C));return btoa(o);}
+function pubMark(id,o){var l=pubList();l.forEach(function(p){if(p.id===id)Object.assign(p,o);});try{sset(PUBK,l);}catch(e){}}
+function pubGoOnline(id,say){
+  var rec=pubList().filter(function(p){return p.id===id;})[0];
+  if(!rec)return Promise.reject(new Error("?"));
+  if(!ghGet()){var e0=XL("Connect GitHub first.","Önce GitHub'ı bağla.");say&&say(e0,false);return Promise.reject(new Error(e0));}
+  if((rec.size||0)>45*1024*1024){var m1=XL("Saved here only: online sharing is limited to about 45 MB.","Sadece burada kaydedildi: çevrimiçi paylaşım yaklaşık 45 MB ile sınırlı.");try{ISL.toast("GitHub",m1,5200);}catch(e){}say&&say(m1,false);return Promise.resolve();}
+  var m2=XL("Uploading so everyone can get it…","Herkes indirebilsin diye yükleniyor…");try{ISL.toast("GitHub",m2,3000);}catch(e){}say&&say(m2,null);
+  return pubCode(rec).then(function(code){return ghPublish({t:rec.t,i:rec.i,d:rec.d,author:rec.author,lic:rec.lic,src:rec.src,code:code,c:rec.c});}).then(function(repo){
+    pubMark(id,{rid:repo.id,repo:repo.full_name,online:1});
+    var m3=XL("Published online: ","Çevrimiçi yayınlandı: ")+repo.html_url+XL(" — other CloudOS users see it after GitHub indexes it (usually 1–10 min; they can also press Refresh)."," — diğer CloudOS kullanıcıları GitHub dizinleyince görür (genelde 1–10 dk; Yenile'ye de basabilirler).");
+    try{ISL.toast("GitHub",XL("Published online ✓","Çevrimiçi yayınlandı ✓"),5200);}catch(e){}say&&say(m3,true);
+  }).catch(function(e){var m4=XL("Online upload FAILED: ","Çevrimiçi yükleme BAŞARISIZ: ")+e.message;try{ISL.toast("GitHub",m4,7000);}catch(x){}say&&say(m4,false);throw e;});
+}
 /* kaydet: küçükse localStorage, büyükse IndexedDB */
-function pubSave(r2,done){
+function pubSave(r2,done,say){
   var full=r2.code,small=full.length<=150000;
   var p=Promise.resolve();
   if(!small){p=pbPut("c_"+r2.id,full);}
@@ -6181,11 +6213,8 @@ function pubSave(r2,done){
     pubRegister(rec);sgInstall("pub_"+rec.id);
     try{notify("App Store",rec.t+" "+XL("published","yayınlandı"),2600);}catch(e){}
     done&&done();
-    if(ghGet()){
-      if(full.length>45*1024*1024){try{ISL.toast("GitHub",XL("Saved here only: online sharing is limited to about 45 MB.","Sadece burada kaydedildi: çevrimiçi paylaşım yaklaşık 45 MB ile sınırlı."),5200);}catch(e){}return;}
-      try{ISL.toast("GitHub",XL("Uploading so everyone can get it…","Herkes indirebilsin diye yükleniyor…"),3000);}catch(e){}
-      ghPublish(r2).then(function(){try{ISL.toast("GitHub",XL("Published online — it appears for every CloudOS within a few minutes.","Çevrimiçi yayınlandı — birkaç dakika içinde her CloudOS'ta görünür."),5200);}catch(e){}}).catch(function(e){try{ISL.toast("GitHub",e.message,5200);}catch(x){}});
-    }
+    if(ghGet()){pubGoOnline(rec.id,say).catch(function(){});}
+    else{var m0=XL("Saved on THIS device only. Connect GitHub (App Store → Online community) so other people can get it.","Sadece BU cihaza kaydedildi. Başkaları indirebilsin diye GitHub'ı bağla (App Store → Çevrimiçi topluluk).");try{ISL.toast("App Store",m0,7000);}catch(e){}say&&say(m0,false);}
   });
 }
 /* ---- GitHub bağlantısı + herkese açık topluluk (repo konusu: cloudos-game) ---- */
@@ -6201,7 +6230,7 @@ function ghPublish(r){
   return ghFetch("/user/repos",{method:"POST",body:JSON.stringify({name:name,description:(r.i||"🎮")+" "+r.t+" — "+(r.d||"").slice(0,120),homepage:"",private:false,auto_init:false})}).then(function(x){return chk(x,"repo");}).then(function(repo){
     var file=JSON.stringify({t:r.t,i:r.i,d:r.d,author:r.author,lic:r.lic,src:r.src,code:r.code,c:r.c});
     return ghFetch("/repos/"+repo.full_name+"/contents/cloudos-game.json",{method:"PUT",body:JSON.stringify({message:"CloudOS game",content:b64utf8(file)})}).then(function(x){return chk(x,"file");}).then(function(){
-      return ghFetch("/repos/"+repo.full_name+"/topics",{method:"PUT",body:JSON.stringify({names:[TOPIC]})}).then(function(x){return chk(x,"topic");});});
+      return ghFetch("/repos/"+repo.full_name+"/topics",{method:"PUT",body:JSON.stringify({names:[TOPIC]})}).then(function(x){return chk(x,"topic");}).then(function(){return repo;});});
   });
 }
 var onlBusy=false,onlMsg="",onlLast=0;
@@ -6213,9 +6242,14 @@ function onlMeta(repo){
 function onlLoadCache(){var c=sget(ONLK,{items:[]});(c.items||[]).forEach(function(p){try{if(!APPS["pub_"+p.id])pubRegister(p);}catch(e){}});}
 function onlSync(cb){
   if(onlBusy)return;onlBusy=true;onlLast=Date.now();onlMsg=XL("Checking the online store…","Çevrimiçi mağaza kontrol ediliyor…");
-  ghFetch("/search/repositories?q=topic:"+TOPIC+"&sort=updated&per_page=60").then(function(r){if(!r.ok)throw new Error("GitHub "+r.status);return r.json();}).then(function(j){
+  function srch(q){return ghFetch("/search/repositories?q="+q+"&sort=updated&per_page=60").then(function(r){if(!r.ok)throw new Error("GitHub "+r.status);return r.json();});}
+  var e1=null;
+  Promise.all([srch("topic:"+TOPIC).catch(function(e){e1=e;return {items:[]};}),srch("cloudos-game-+in:name").catch(function(e){e1=e1||e;return {items:[]};})]).then(function(rs){
+    var seen={},items=[];rs.forEach(function(j){(j.items||[]).forEach(function(r){if(seen[r.id])return;if(!(r.topics&&r.topics.indexOf(TOPIC)>-1)&&!/^cloudos-game-/.test(r.name))return;seen[r.id]=1;items.push(r);});});
+    if(!items.length&&e1)throw e1;return {items:items};
+  }).then(function(j){
     var c=sget(ONLK,{items:[]}),old=c.items||[],n=0;
-    (j.items||[]).forEach(function(repo){var m=onlMeta(repo);if(APPS["pub_"+m.id])return;
+    var mine=pubList().map(function(p){return p.rid;});(j.items||[]).forEach(function(repo){var m=onlMeta(repo);if(APPS["pub_"+m.id]||mine.indexOf(repo.id)>-1)return;
       var pre=copyCheck({id:m.id,t:m.t,d:m.d,lic:"own",noDup:1,code:"<canvas></canvas><script>/*"+new Array(90).join("x")+"*/<\/script>"});if(pre.block&&pre.items.some(function(x){return /Korumalı|protected/i.test(x[1]);}))return;
       old.push(m);try{pubRegister(m);n++;}catch(e){}});
     sset(ONLK,{items:old.slice(-200),t:Date.now()});onlBusy=false;onlMsg=n?XL(n+" new game(s) found online.",n+" yeni oyun bulundu."):XL("Up to date.","Güncel.");cb&&cb();
@@ -6235,13 +6269,18 @@ function onlPanel(list,redraw){
       h("div",{style:"font-size:11.5px;opacity:.65;line-height:1.45",text:XL("Create one at github.com → Settings → Developer settings → Personal access tokens (classic), tick only “public_repo”. It stays on this device. Your game is uploaded as a public repository.","github.com → Settings → Developer settings → Personal access tokens (classic) bölümünde sadece “public_repo” kutusunu işaretleyerek oluştur. Bu cihazda kalır. Oyunun herkese açık bir depo olarak yüklenir.")}));
   }
   box.append(h("div",{style:"display:flex;gap:8px;align-items:center"},[h("button",{class:"btn",style:"padding:5px 12px",text:"↻ "+XL("Refresh","Yenile"),onclick:function(){onlSync(redraw);redraw();}}),h("span",{style:"font-size:12px;opacity:.75",text:onlMsg})]));
+  var ri=h("input",{class:"inp",placeholder:XL("Add a game by link or owner/repo (if it does not show up yet)","Oyunu bağlantı veya sahip/depo ile ekle (henüz görünmüyorsa)"),style:st+";flex:1"});ri.addEventListener("keydown",function(e){e.stopPropagation();});
+  var rm=h("span",{style:"font-size:12px;opacity:.8"});
+  box.append(h("div",{style:"display:flex;gap:8px"},[ri,h("button",{class:"btn",style:"padding:5px 12px",text:XL("Add","Ekle"),onclick:function(){
+    var v=ri.value.trim().replace(/^https?:\/\/github\.com\//i,"").replace(/\.git$/,"").replace(/\/+$/,"");if(!/^[\w.-]+\/[\w.-]+$/.test(v)){rm.textContent=XL("Write it as owner/repo.","sahip/depo şeklinde yaz.");return;}
+    rm.textContent="…";ghFetch("/repos/"+v).then(function(r){if(!r.ok)throw new Error("GitHub "+r.status);return r.json();}).then(function(repo){var m=onlMeta(repo);if(APPS["pub_"+m.id]){rm.textContent=XL("Already in the store.","Zaten mağazada.");return;}var c=sget(ONLK,{items:[]}),old=c.items||[];old.push(m);sset(ONLK,{items:old.slice(-200),t:Date.now()});pubRegister(m);rm.textContent=XL("Added ✓","Eklendi ✓");ri.value="";redraw();}).catch(function(e){rm.textContent=e.message;});}})]),rm);
   list.append(box);
   if(!onlBusy&&Date.now()-onlLast>120000&&navigator.onLine!==false)onlSync(redraw);
 }
 setTimeout(function(){try{if(navigator.onLine!==false)onlSync();}catch(e){}},5000);
 
 try{if(S.lang!=="tr"&&XLI[S.lang]!=null)SGAMES.forEach(function(a){var x=XT[a.d];if(x&&x[XLI[S.lang]])a.d=x[XLI[S.lang]];});}catch(e){}
-try{if(!sget("cloudos2.gtadock",0)){sset("cloudos2.gtadock",1);var du=sget("cloudos2.dock",null);if(Array.isArray(du)&&du.indexOf("gta")<0){du.splice(Math.min(4,du.length),0,"gta");sset("cloudos2.dock",du);}}}catch(e){}
+try{["cloudos2.dock","cloudos2.deskapps"].forEach(function(k){var a=sget(k,null);if(Array.isArray(a)&&a.indexOf("gta")>-1)sset(k,a.filter(function(x){return x!=="gta";}));});}catch(e){}
 /* ---- GTA / site çerçevesi: masaüstü düzeni (sabit geniş görünüm, ölçekli) ---- */
 function deskScale(b,fr,barH,W,H){
   W=W||1600;H=H||900;
@@ -6314,7 +6353,6 @@ app("systemcos","SystemCOS","🛰️","#0f172a,#0ea5e9",760,560,{multi:true},fun
 /* SystemCOS görünmez ve silinemez; yalnızca virüsler silebilir */
 try{APPS.systemcos.hid=true;APPS.systemcos.nodel=true;}catch(e){}
 try{if(!sget("cloudos2.scgone",0)){sset("cloudos2.scgone",1);deskDel("systemcos");dockDel("systemcos");}}catch(e){}
-try{if(!sget("cloudos2.gtagone",0)){sset("cloudos2.gtagone",1);dockDel("gta");deskDel("gta");}APPS.gta.hid=true;}catch(e){}
 try{buildDock();refreshDock();buildLaunch();renderIcons();}catch(e){}
 var SCDEAD=false;
 window.__scKill=function(by,chance){
@@ -6336,6 +6374,7 @@ window.__scKill=function(by,chance){
   return true;
 };
 ICONS.bin="<path d=\"M4 7h16\"/><path d=\"M9 7V4.5h6V7\"/><path d=\"M6.5 7l1 13h9l1-13\"/><path d=\"M10 11v6M14 11v6\"/>";
+ICONS.doszone="<path d=\"M5 3h11l3 3v15H5z\"/><path d=\"M8 3v5h7V3\"/><rect x=\"8\" y=\"13\" width=\"8\" height=\"6\" rx=\"1\"/>";
 ICONS.playtab="<rect x=\"3\" y=\"7\" width=\"18\" height=\"11\" rx=\"5\"/><path d=\"M8 10.5v4M6 12.5h4\"/><circle cx=\"15.5\" cy=\"11.5\" r=\".9\"/><circle cx=\"17.8\" cy=\"13.8\" r=\".9\"/>";
 ICONS.acct="<circle cx=\"12\" cy=\"8\" r=\"3.6\"/><path d=\"M4.5 20c.8-4 3.6-6 7.5-6s6.7 2 7.5 6\"/>";
 ICONS.systemcos="<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3\"/>";
